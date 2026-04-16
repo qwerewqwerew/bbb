@@ -1,0 +1,1410 @@
+---
+title: "03_기본문법과-선택자"
+draft: false
+---
+
+
+
+![](/images/notion/03_기본문법과-선택자/01.png)
+
+
+### 01. 내부스타일시트
+
+<Notice type="info">
+👁️‍🗨️ `head` 태그 사이에 `style` 태그로 작성하는 방식
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/02.png)
+
+
+![](/images/notion/03_기본문법과-선택자/03.png)
+
+
+
+<Accordion client:load title="ex2-1.html">
+
+
+```html
+우리를 기쁘게 하는 것들.
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-1-result.html">
+
+
+```text
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>내부스타일시트</title>
+    <style>
+      p {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <p>우리를 기쁘게 하는 것들.</p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 02. 외부스타일시트
+
+<Accordion client:load title="ex2-1.html">
+
+
+```html
+
+```
+
+
+</Accordion>
+
+
+<Notice type="info">
+👁️‍🗨️ `head` 태그 사이에 `link` 태그에 css 문서의 주소를 링크하는 방식
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/04.png)
+
+
+![](/images/notion/03_기본문법과-선택자/03.png)
+
+
+<Accordion client:load title="ex2-2.html">
+
+
+```html
+우리를 기쁘게 하는 것들.
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-2-result.html">
+
+ex2-2.html
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>외부스타일시트</title>
+    <link rel="stylesheet" href="./style1.css" />
+  </head>
+  <body>
+    <p><span>우리를</span> 기쁘게 하는 것들.</p>
+  </body>
+</html>
+```
+
+style1.css
+
+```css
+body {
+  background-color: blue;
+}
+p {
+  color: white;
+  background-color: black;
+}
+span{color:red}
+
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 03. @import
+교재98p
+
+<Notice type="info">
+👁️‍🗨️ css 문서에 다른 css 문서를 넣는다
+</Notice>
+
+
+![@charset 'UTF-8';  로 css 문서의 언어가 한글임을 표시한다](/images/notion/03_기본문법과-선택자/05.png)
+
+
+![](/images/notion/03_기본문법과-선택자/06.png)
+
+
+<Accordion client:load title="ex2-3.html">
+
+
+```html
+우리를 기쁘게 하는 것들.
+box1
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-3-result.html">
+
+ex2-3.html
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@import</title>
+    <style>
+        @import url("style.css");
+    </style>
+  </head>
+  <body>
+    <p>우리를 기쁘게 하는 것들. </p>
+    <div>box1</div>
+  </body>
+</html>
+```
+
+style.css
+
+```css
+/* css의 문자세트 지정 */
+@charset "UTF-8";
+@import url("./style1.css");
+body{background: red;}
+```
+
+style1.css
+
+```css
+body {
+  background-color: blue;
+}
+p {
+  color: white;
+  background-color: black;
+}
+div{background-color: aqua;}
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 04. 인라인
+
+<Notice type="info">
+👁️‍🗨️ html 태그안에 작성
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/07.png)
+
+
+![](/images/notion/03_기본문법과-선택자/08.png)
+
+
+<Accordion client:load title="ex2-4.html">
+
+
+```html
+우리를 기쁘게 하는 것들.
+
+menu1
+menu2
+menu3
+menu4
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-4-result.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+
+    </style>
+    <link rel="stylesheet" href="">
+  </head>
+  <body>
+    <p style="color:red;">우리를 기쁘게 하는 것들.</p>
+    <ul style="background-color: yellow;">
+      <li>menu1</li>
+      <li>menu2</li>
+      <li>menu3</li>
+      <li>menu4</li>
+    </ul>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 04. 선택자 표 [#MDN참고](https://developer.mozilla.org/ko/docs/Learn/Getting_started_with_the_web/CSS_basics#%EC%84%A0%ED%83%9D%EC%9E%90%EC%9D%98_%EC%97%AC%EB%9F%AC_%EC%A2%85%EB%A5%98)
+
+
+<Notice type="info">
+👁️‍🗨️ Selector
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/09.png)
+
+
+---
+
+
+### 05. 태그선택자
+
+<Notice type="info">
+👁️‍🗨️ 태그의 이름을 선택한다
+</Notice>
+
+  **태그**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/10.png)
+
+
+<Accordion client:load title="ex2-5.html">
+
+
+```html
+머리가 좋아지는 음식
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-5.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>type,tag선택자</title>
+    <style>
+        body{background: red;}
+        p{color:aliceblue;}
+    </style>
+</head>
+<body>
+    <p>머리가 좋아지는 음식</p>
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 06. 아이디선택자
+
+<Notice type="info">
+👁️‍🗨️ 태그에 아이디를 부여하고 선택
+</Notice>
+
+  **#아이디**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/11.png)
+
+
+<Accordion client:load title="ex2-6.html">
+
+
+```html
+우리를 기쁘게 하는 것들
+
+건강에 좋은 차
+
+머리가 좋아지는 음식
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-6.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID선택자</title>
+    <style>
+        p{color:red;}
+        #health{color:blue;}
+        #brain{color:green;}
+    </style>
+</head>
+<body>
+    <p>우리를 기쁘게 하는 것들</p>
+    
+    <p id="health">건강에 좋은 차</p>
+    <p id="brain">머리가 좋아지는 음식</p>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 07. 클래스선택자
+
+<Notice type="info">
+👁️‍🗨️ 태그에 클래스를 부여하고 선택
+</Notice>
+
+  **.클래스**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/12.png)
+
+
+<Accordion client:load title="ex2-7.html">
+
+
+```html
+우리를 기쁘게 하는 것들
+
+건강에 좋은 차
+
+머리가 좋아지는 음식
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-7.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASS선택자</title>
+    <style>
+        .happy{color:red; background: gray;}
+        .health{color:blue;}
+        .brain{color:green;}
+        .t_center{text-align: center;}
+        .t_color{color:yellow;}
+        .bg_black{background-color: black;}
+    </style>
+</head>
+<body>
+    
+    <p class="happy">우리를 기쁘게 하는 것들</p>
+    <p class="health t_center bg_black">건강에 좋은 차</p>
+    <p class="brain bg_black t_center">머리가 <span class="t_color">좋아지는</span> 음식</p>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+
+---
+
+
+### 08. 전체선택자
+
+<Notice type="info">
+👁️‍🗨️ 모든 요소를 선택
+</Notice>
+
+  *****\{ \}
+
+![](/images/notion/03_기본문법과-선택자/13.png)
+
+
+<Accordion client:load title="ex2-8.html">
+
+
+```html
+입고신고쓰고끼는 것들..
+옷
+신발
+안경
+장갑
+발이 편한 신발과 눈이 편한 안경은 필수이다.
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-8.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>전체선택자</title>
+    <style>
+        /* 웹브라우저가 갖고있는 기본스타일 속성을 초기화 할때 주로 사용 */
+      * {
+        margin: 0px;
+        padding: 0px;
+        color: #0000ff;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>입고신고쓰고끼는 것들..</h2>
+    <ul>
+      <li>옷</li>
+      <li>신발</li>
+      <li>안경</li>
+      <li>장갑</li>
+    </ul>
+
+    <p>발이 편한 신발과 눈이 편한 안경은 필수이다.</p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 09. 하위선택자
+
+<Notice type="info">
+👁️‍🗨️ 자손 태그를 선택
+</Notice>
+
+  **요소 ****요소**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/14.png)
+
+
+<Accordion client:load title="ex2-9.html">
+
+
+```text
+7월의 여행지
+
+8월의 여행지
+
+1주차 여행지
+
+2주차 여행지
+
+내년의 여행지
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-9.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>하위선택자</title>
+    <style>
+        /* 하위의 모든 요소선택 */
+        div p{color:blue;}
+        li p{background: gray;}
+    </style>
+  </head>
+  <body>
+    <div class="abox">
+      <p>7월의 여행지</p>
+      <p>8월의 여행지</p>
+      <ul>
+        <li>
+          <p>1주차 여행지</p>
+        </li>
+        <li>
+          <p>2주차 여행지</p>
+        </li>
+      </ul>
+    </div>
+    <p>내년의 여행지</p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 10. 자식선택자
+
+<Notice type="info">
+👁️‍🗨️ 자식요소 선택
+</Notice>
+
+  **요소>****요소**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/15.png)
+
+
+<Accordion client:load title="ex2-10.html">
+
+
+```html
+7월의 여행지
+
+8월의 여행지
+
+1주차 여행지
+
+2주차 여행지
+
+내년의 여행지
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-10.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>하위선택자</title>
+    <style>
+      /* 하위의 자식 요소선택 */
+       
+      div > * {
+        color: blue;
+      }
+      li p {
+        background: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="abox">
+      <p>7월의 여행지</p>
+      <p>8월의 여행지</p>
+      <ul>
+        <li>
+          <p>1주차 여행지</p>
+        </li>
+        <li>
+          <p>2주차 여행지</p>
+        </li>
+      </ul>
+    </div>
+    <p>내년의 여행지</p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 11. 인접선택자
+
+<Notice type="info">
+👁️‍🗨️ 동위관계의 요소 하나만 선택
+</Notice>
+
+  **요소+****요소**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/16.png)
+
+
+<Accordion client:load title="ex2-11.html">
+
+
+```html
+엑스포 안내
+책자를 배부하고 있습니다.
+
+안내데스크를 활용하시기 바랍니다.
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-11.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>인접선택자</title>
+    <style>
+      .title + p {
+        color: red;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="abox">
+      <p class="title">7월의 여행지</p>
+      <p>8월의 여행지</p>
+      <p>9월의 여행지</p>
+      <p>10월의 여행지</p>
+      <p>11월의 여행지</p>
+      <ul>
+        <li>
+          <p>1주차 여행지</p>
+        </li>
+        <li>
+          <p>2주차 여행지</p>
+        </li>
+      </ul>
+    </div>
+    <p>내년의 여행지</p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 12. 형제선택자
+
+<Notice type="info">
+👁️‍🗨️ 모든 동위요소 선택
+</Notice>
+
+  **요소~****요소**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/17.png)
+
+
+<Accordion client:load title="ex2-12.html">
+
+
+```html
+엑스포 안내
+책자를 배부하고 있습니다.
+
+안내데스크를 활용하시기 바랍니다.
+
+주중에는 정오 이벤트가 있습니다
+
+주말에는 자정 이벤트가 있습니다
+
+9월에는 가을 이벤트가 시작됩니다
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="💌 ex2-12.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>형제선택자</title>
+    <style>
+      .title ~ p {
+        color: red;
+      }
+      .abox ~ p {
+        color: aqua;
+      }
+      ul p {
+        color: purple;
+      }
+      li + li > p {
+        color: white;
+        background: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="abox">
+      <p class="title">7월의 여행지</p>
+      <p>8월의 여행지</p>
+      <p>9월의 여행지</p>
+      <p>10월의 여행지</p>
+      <p>11월의 여행지</p>
+      <ul>
+        <li>
+          <p>1주차 여행지</p>
+        </li>
+        <li>
+          <p>2주차 여행지</p>
+        </li>
+      </ul>
+    </div>
+    <p>내년의 여행지</p>
+    
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 13. 그룹선택자
+
+<Notice type="info">
+👁️‍🗨️ 여러 요소에 같은 속성적용
+</Notice>
+
+  **태그,선택자**\{ \}
+
+![](/images/notion/03_기본문법과-선택자/18.png)
+
+
+<Accordion client:load title="ex2-13.html">
+
+
+```html
+웹 표준 퍼블리싱
+웹디자인의 한 분야로 원래 용어는 웹 콘텐츠 UI 디자인이다.
+
+퍼블리싱에서 요구하는 것들
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 형성퀴즈 1
+
+#### 망고네-공유\공용파일 본인이름의 폴더에 완성파일넣기
+  - 아래의 선택자를 모두 사용해서 만드세요
+    - 전체선택자
+    - 그룹선택자
+    - 태그선택자
+    - 아이디선택자
+    - 클래스선택자
+    - 하위선택자
+    - 자식선택자
+    - 형제선택자
+    - 인접선택자
+
+![](/images/notion/03_기본문법과-선택자/19.png)
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>건강한 하루</h1>
+    <div id="container">
+      <h2>건강해지는 차</h2>
+      <p>
+        머리와 피부에 좋은 차는 어떤 것들일까. <span>차의 종류</span>에 대해
+        알아보도록 합니다
+      </p>
+      <ul>
+        <li class="tea1">
+          <h3>대나무차<span>15,000원</span></h3>
+          <p>얼굴에 물을 주는 효과가 있다.</p>
+        </li>
+        <li class="tea2">
+          <h3>감잎차<span>14,000원</span></h3>
+          <p>빈혈있는 사람에게 효과가 있다.</p>
+        </li>
+        <li class="tea3">
+          <h3>결명자차<span>20,000원</span></h3>
+          <p>
+            눈을 밝혀주는 효과가 있다. 보리차와 비슷하나 맛이 더 은은하고
+            구수하다.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </body>
+</html>
+```
+
+
+### 형성퀴즈 2
+
+<Notice type="info">
+💡 이미지다운로드
+</Notice>
+
+
+
+<Accordion client:load title="css">
+
+
+![](/images/notion/03_기본문법과-선택자/20.png)
+
+
+</Accordion>
+
+
+<Notice type="info">
+👁️‍🗨️ ex1-18-2.html 을  아래와 같이 수정하시오
+</Notice>
+
+
+```javascript
+네임앵커 이용하기
+Model1
+Model2
+Model3
+오피스룩
+페미닌룩
+씨티룩
+위로이동하기
+```
+
+
+![](/images/notion/03_기본문법과-선택자/21.png)
+
+
+---
+
+
+### 14. 속성선택자
+
+<Notice type="info">
+👁️‍🗨️ 속성을 선택해서 스타일 지정
+</Notice>
+
+  **태그[속성]\{ \}**
+
+| 속성 | 의미 | 예문 |  |
+| --- | --- | --- | --- |
+| ^ (캐럿) | 시작 | [속성^=”망고”] | 속성의 값이 “망고”로 시작 |
+| $ (달러) |  끝 | [속성$=”망고”] | 속성의 값이 “망고”로 끝남 |
+| * (애스터리스크) | 포함 | [속성*=”망고”] | 속성의 값에 “망고”가 포함 |
+| = (이퀄) | 일치 | [속성=”망고”] | 속성의 값이 “망고”와 일치 |
+
+
+
+![](/images/notion/03_기본문법과-선택자/22.png)
+
+
+<Accordion client:load title="ex2-14-복습용.html">
+
+
+```html
+<h3 class="logo">서울특별시</h3>
+<h3>경기도</h3>
+<p class="address">주소록을 작성합니다.</p>
+<p class="phone">전화번호부를 작성합니다.</p>
+<p class="health">건강기록부를 작성합니다.</p>
+<p class="I am U">금전출납부를 작성합니다.</p>
+<p class="profit-1">손익계산서를 작성합니다.</p>
+```
+
+
+</Accordion>
+
+😺 **속성을 지정하기**
+
+![](/images/notion/03_기본문법과-선택자/23.png)
+
+
+<Accordion client:load title="ex2-14-1.html">
+
+
+```html
+속성 선택자 사용하기
+
+조리학부 자격증
+복어조리기능사
+양식조리기능사
+일식조리기능사
+제과기능장
+제과기능사
+제빵기능사
+조리기능장
+조리산업기사(복어조리)
+조리산업기사(양식)
+조리산업기사(일식)
+조리산업기사(중식)
+조리산업기사(한식)
+조주기능사
+중식조리기능사
+한식조리기능사
+```
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>속성선택자</title>
+    
+</head>
+<body>
+    <h1>속성 선택자 사용하기</h1>
+    <hr>
+    <h2>조리학부 자격증</h2>
+    <ul>
+        <li><a href="http://www.q-net.or.kr">복어조리기능사</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank">양식조리기능사</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank">일식조리기능사</a></li>
+        <li><a href="http://www.q-net.or.kr">제과기능장</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank">제과기능사</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank">제빵기능사</a></li>
+        <li><a href="http://www.q-net.or.kr">조리기능장</a></li>
+        <li><a href="http://www.q-net.or.kr">조리산업기사(복어조리)</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank" title="조리산업기사(양식)">조리산업기사(양식)</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank" title="조리산업기사(일식)">조리산업기사(일식)</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank" title="조리산업기사(중식)">조리산업기사(중식)</a></li>
+        <li><a href="http://www.q-net.or.kr" target="_blank" title="조리산업기사(한식)">조리산업기사(한식)</a></li>
+        <li><a href="http://www.q-net.or.kr">조주기능사</a></li>
+        <li><a href="http://www.q-net.or.kr" title="중식조리기능사">중식조리기능사</a></li>
+        <li><a href="http://www.q-net.or.kr" title="한식조리기능사">한식조리기능사</a></li>
+    </ul>
+</body>
+</html>
+```
+
+
+</Accordion>
+
+😺 **속성을 특정하기**
+
+![](/images/notion/03_기본문법과-선택자/24.png)
+
+
+<Accordion client:load title="ex2-14-2.html">
+
+html
+
+```html
+<ul>
+		<li><a href="http://www.q-net.or.kr" title="복어조리기능사">복어조리기능사</a></li>
+		<li><a href="http://www.q-net.or.kr" title="조리기능사">조리기능사</a></li>
+		<li><a href="http://www.q-net.or.kr" title="일식조리기능사">일식조리기능사</a></li>
+		<li><a href="http://www.q-net.or.kr" title="제과기능장">제과기능장</a></li>
+		<li><a href="http://www.q-net.or.kr" title="제과기능사">제과기능사</a></li>
+		<li><a href="http://www.q-net.or.kr" title="제빵기능사">제빵기능사</a></li>
+		<li><a href="http://www.q-net.or.kr" title="조리기능장">조리기능장</a></li>
+		<li><a href="http://www.q-net.or.kr" title="조리산업기사(복어조리)">조리산업기사(복어조리)</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="조리산업기사(양식)">조리산업기사(양식)</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="조리산업기사(일식)">조리산업기사(일식)</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="조리산업기사(중식)">조리산업기사(중식)</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="조리산업기사(한식)">조리산업기사(한식)</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="조주기능사">조주기능사</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="중식조리기능사">중식조리기능사</a></li> 
+		<li><a href="http://www.q-net.or.kr" title="한식조리기능사">한식조리기능사</a></li> 
+	</ul>
+```
+
+css
+
+```css
+a[title="조주기능사"]{
+            background: #ff9;
+            background: #ffff99;
+            font-weight: bold;
+        }
+        a[title^="제과"]{
+            background: #48483b;
+            color:#ffff99
+        }
+        a[title$="기능장"]{
+            background:#00b627;
+            color:#ffffff;
+            font-size:24px;
+        }
+        a[title$="기능사"]{
+            background:#2400b6;
+            color:#dbfb0b;
+            font-size:24px;
+            font-weight: bold;
+        }
+        a[title*="조리"]{
+            color:#ff0000;
+            text-decoration:none;
+            background-color: #dff112;
+        }
+        a[title^="복"]{
+            color:#000000;
+            font-size: 36px;
+            background-color: #6aff65;
+        }
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 16. 가상선택자
+
+<Notice type="info">
+👁️‍🗨️ 하이퍼링크에 스타일 부여
+</Notice>
+
+  둘이상 사용시 순서중요
+  1. :link
+  1. :visted
+  1. :hover
+  1. :active
+
+![](/images/notion/03_기본문법과-선택자/25.png)
+
+
+<Accordion client:load title="ex2-15.html">
+
+
+```html
+COMPANY
+PRODUCT
+SERVICE
+CUSTOMER
+COMMUNITY
+```
+
+
+</Accordion>
+
+
+
+![](/images/notion/03_기본문법과-선택자/26.png)
+
+
+<Accordion client:load title="ex2-15-1.html">
+
+
+```html
+동적 관련 가상 클래스 선택자
+로그인
+
+아이디 
+
+비밀번호
+login
+```
+
+
+</Accordion>
+
+[탭인덱스](/88e74e0c2bfb4c039ae5b4cae56539bc)
+
+---
+
+
+### 17. 가상요소선택자
+
+<Notice type="info">
+👁️‍🗨️ 선택자 없이 선택할수 있음
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/27.png)
+
+
+<Accordion client:load title="ex2-16.html">
+
+
+```html
+COMPANY
+PRODUCT
+SERVICE
+COMMUNITY
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 18. :nth-of-type
+
+<Notice type="info">
+👁️‍🗨️ **nth-child VS nth-of-type**
+</Notice>
+
+
+| :nth-child(n) | :nth-of-type(n) |
+| --- | --- |
+| 부모의 모든 자식요소 중 n번째 | 부모의 자식 중 특정요소의 n번째 |
+|  |  |
+
+
+![](/images/notion/03_기본문법과-선택자/28.png)
+
+
+<Accordion client:load title="ex2-16-1.html">
+
+
+```html
+1. p태그1
+2. span태그1
+3. p태그2
+4. span태그2
+5. p태그3
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 19. 우선순위
+
+![](/images/notion/03_기본문법과-선택자/29.png)
+
+[🔗PPT 참조](/fd4f32683abb470892b0c68da5a2977e)
+
+<Accordion client:load title="ex2-17.html">
+
+
+```html
+한국인은 비타민 D가 부족한 사람이 많다.
+
+비타민D는 햇빛에 있다.
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="ex2-17-2.html">
+
+
+```html
+<body id="bgPage1" class="bgPage2">
+	<h1>선택자간의 우선 순위 알아보기</h1>
+	<hr />
+	<div>
+		<h2>굴 이야기</h2> 
+		<p class="bgPage2">
+			일명 <span class="blueText">석화</span>라고도 하는데 멀리서 보면 따낸 굴조개 껍질이 바위면에 하얗게 붙어있어서 마치 <span class="blueText">꽃무더기</span>를 연상하게 한다. 굴은 <span class="blueText">3대 영양소</span>는 물론 비타민, 미네랄에 이르기까지 풍부한 영양분을 함유하고 있어서 완전식품인 우유와 별로 다를 바가 없다.
+		</p>
+	</div>
+</body>
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 20. 상속관계
+
+![](/images/notion/03_기본문법과-선택자/30.png)
+
+
+![](/images/notion/03_기본문법과-선택자/31.png)
+
+
+<Accordion client:load title="ex2-17-1.html">
+
+
+```html
+속성 값의 상속 관계 알아보기
+굴 이야기
+일명 석화라고도 하는데 멀리서 보면 따낸 굴조개 껍질이 바위면에 하얗게 붙어있어서 마치 꽃무더기를 연상하게 한다. 굴은 3대 영양소는 물론 비타민, 미네랄에 이르기까지 풍부한 영양분을 함유하고 있어서 완전식품인 우유와 별로 다를 바가 없다.
+```
+
+
+</Accordion>
+
+
+---
+
+
+### 형성 퀴즈3
+
+<Notice type="info">
+👁️‍🗨️ 컨테이너의 폭은 800px 이며 중앙정렬은 무시해도 됨
+</Notice>
+
+    주어진 리소스 파일을 사용해서 아래의 pdf 문서와 같은 html 을 작성하시오
+
+
+<Accordion client:load title="리소스파일">
+
+
+![](/images/notion/03_기본문법과-선택자/32.jpg)
+
+
+```html
+레드향
+껍질에 붉은 빛이 돌아 레드향이라 불린다.
+
+레드향은 한라봉과 귤을 교배한 것으로
+일반 귤보다 2~3배 크고, 과육이 붉고 통통하다.
+
+비타민 C와 비타민 P가 풍부해
+혈액순환, 감기예방 등에 좋은 것으로 알려져 있다.
+
+레드향 샐러드 레시피
+상품 구성
+```
+
+
+</Accordion>
+
+
+### 형성 퀴즈4
+
+<Notice type="info">
+👁️‍🗨️ 메뉴의 폭은 150px , 테두리 5px
+</Notice>
+
+
+<Accordion client:load title="리소스파일">
+
+
+![](/images/notion/03_기본문법과-선택자/33.png)
+
+
+![](/images/notion/03_기본문법과-선택자/34.png)
+
+
+```html
+밥/죽/면
+매일 반찬
+국/찌게/전골
+가족/초대요리
+소스/양념장
+간식/음료
+기타
+게시판
+자유 게시판
+회원 장터
+나만의 레시피
+불후의 레시피
+```
+
+
+
+</Accordion>
+
+
+![](/images/notion/03_기본문법과-선택자/35.png)
+
+
+### 형성 퀴즈5
+
+<Notice type="info">
+👁️‍🗨️ 형성퀴즈4의 완성파일을 다른이름으로 저장하여 구현
+</Notice>
+
+
+![](/images/notion/03_기본문법과-선택자/36.png)
+
+
+

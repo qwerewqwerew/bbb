@@ -1,0 +1,12 @@
+@02_geminiCLI.mdx
+@03_vibecoding-ai-agent.mdx
+@07_vibecoding-prompts.mdx
+세개의 문서를 통합해서 08_vibe.mdx 를 생성해서 작성해
+내용이 길어져도 괜찮으니 자세히 작성해
+
+
+Tools & resources
+
+Platforms: React + Vite, FastAPI (Python), HuggingFace Inference API, Render (free hosting), EmailJS, GSAP, Swiper, Web Speech API
+MDX platform: Appears to be Astro-based with custom components (Accordion client:load, Notice, Tabs, Tab)
+File output: Uses create_file tool to generate curriculum files directly

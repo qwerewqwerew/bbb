@@ -1,0 +1,128 @@
+---
+title: "01_노드버전-여러개-설치하기"
+draft: false
+---
+
+
+개발시 node가 버전을 다르게 설치해야 하는 경우가 있다.
+하나의 PC에 서로 다른 node 버전을 설치해서 사용해보자.
+
+## 1.Window
+
+### 1.1.NVM ([https://github.com/nvm-sh/nvm](https://github.com/nvm-sh/nvm))
+Node Version Manager
+1. 설치 [https://github.com/coreybutler/nvm-windows/releases](https://github.com/coreybutler/nvm-windows/releases)
+
+![표시된 파일을 내려받아 설치한다](/images/notion/01_노드버전-여러개-설치하기/01.png)
+
+1. 설치확인
+  1. cmd, powershell에서 `nvm` 으로 확인
+
+![](/images/notion/01_노드버전-여러개-설치하기/02.png)
+
+1. 버전설치 기본형
+
+```bash
+nvm install *node 설치버전*
+```
+
+1. 버전설치 예문
+
+```bash
+nvm install 16.16.0  // 16.16.0 버전의 설치
+nvm install latest // latest current version 설치
+nvm install lts // LTS version 설치
+```
+
+1. 추가설치 화면
+
+![설치중](/images/notion/01_노드버전-여러개-설치하기/03.png)
+
+
+![설치완료](/images/notion/01_노드버전-여러개-설치하기/04.png)
+
+1. 버전목록 확인
+
+```bash
+nvm ls
+nvm list
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/05.png)
+
+1. 버전 사용
+
+```bash
+nvm use 사용할 노드버전
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/06.png)
+
+1. 현재 사용중 Node 버전확인
+
+```bash
+nvm current
+```
+
+1. **설치가능한 node version 목록 확인**
+
+```bash
+nvm list available
+```
+
+1. 설치된 Node 버전 삭제
+
+```bash
+nvm uninstall 삭제할 노드버전
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/07.png)
+
+
+## 2.Mac
+window 와 사용법은 같으나 설치가 다르다
+
+### 2.1.NVM
+공식 깃허브의 install 영역을 확인한다.
+
+![](/images/notion/01_노드버전-여러개-설치하기/08.png)
+
+1. 인스톨 코드 복사 하여 mac 터미널에 붙여넣기
+
+```javascript
+curl -o- [https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh](https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh) | bash
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/09.png)
+
+1. 두번째 스크립트 붙여넣기
+
+```javascript
+export NVM_DIR="$([ -z "${XDG_CONFIG_HOME-}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" # This loads nvm
+```
+
+1. 버전설치
+
+```javascript
+** nvm install v16**
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/10.png)
+
+1. 버전변경
+
+```javascript
+ nvm install v16
+```
+
+
+![](/images/notion/01_노드버전-여러개-설치하기/11.png)
+
+
+

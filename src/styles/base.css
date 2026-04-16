@@ -1,0 +1,123 @@
+a {
+  cursor: pointer;
+  user-select: none;
+}
+
+input,
+textarea,
+[contenteditable] {
+  cursor: text;
+}
+
+html {
+  @apply text-base-sm md:text-base;
+  font-family:
+    "Pretendard Variable",
+    Pretendard,
+    -apple-system,
+    BlinkMacSystemFont,
+    system-ui,
+    Roboto,
+    "Helvetica Neue",
+    "Segoe UI",
+    "Apple SD Gothic Neo",
+    "Noto Sans KR",
+    "Malgun Gothic",
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol",
+    sans-serif;
+  overflow-y: scroll;
+}
+
+body {
+  @apply bg-body text-base dark:bg-darkmode-body font-normal leading-relaxed text-text dark:text-darkmode-text;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  @apply font-secondary leading-tight select-none;
+}
+
+h1,
+.h1 {
+  @apply text-h1-sm md:text-h1 font-light text-text-light dark:text-darkmode-text-light tracking-tighter;
+}
+
+h2,
+.h2 {
+  @apply text-h2-sm md:text-h2 font-normal text-text-light dark:text-darkmode-text-dark;
+}
+
+h3,
+.h3 {
+  @apply text-h3-sm md:text-h3 font-medium text-text dark:text-darkmode-text;
+}
+
+h4,
+.h4 {
+  @apply text-h4 font-semibold text-text dark:text-darkmode-text;
+}
+
+h5,
+.h5 {
+  @apply text-h5 font-bold text-text-dark dark:text-darkmode-text-dark;
+}
+
+h6,
+.h6 {
+  @apply text-h6 font-extrabold text-text-dark dark:text-darkmode-text-dark;
+}
+
+b,
+strong {
+  @apply font-semibold;
+}
+
+code {
+  @apply after:border-none;
+}
+
+blockquote > p {
+  @apply my-0!;
+}
+
+button {
+  @apply cursor-pointer;
+}
+
+label {
+  @apply select-none;
+}
+
+.content img {
+  margin-top: 0.5em !important;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+}
+.content details {
+  @apply p-4 my-4;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.content details summary {
+  background: oklch(97.3% 0.071 103.193);
+}
+
+.accordion-content a {
+  line-height: 2;
+  text-decoration: none !important;
+}
+
+.accordion-content a:hover {
+  text-decoration: underline !important;
+}
+.accordion-header{
+  background-color: #e1e1e1;
+}
+.tab-content{
+  padding-top:16px;
+}

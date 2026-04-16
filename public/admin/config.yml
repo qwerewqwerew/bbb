@@ -1,0 +1,56 @@
+# Decap CMS 설정 파일
+locale: ko
+
+backend:
+  name: github
+  repo: qwerewqwerew/docs
+  branch: main
+  base_url: https://coalacoding.com
+  auth_endpoint: /api/oauth
+
+# 로컬 개발 시 (선택사항)
+# local_backend: true
+
+media_folder: "public/assets/imgs"
+public_folder: "/assets/imgs"
+
+collections:
+  - name: "python-basic"
+    label: "파이썬 기초"
+    folder: "src/content/docs/code/python/basic"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "설명", name: "description", widget: "text", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "python-projects"
+    label: "파이썬 프로젝트"
+    folder: "src/content/docs/code/python/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "설명", name: "description", widget: "text", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "html-docs"
+    label: "HTML 강의"
+    folder: "src/content/docs/code/html"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "설명", name: "description", widget: "text", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "ai-docs"
+    label: "AI 강의"
+    folder: "src/content/docs/code/ai"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "설명", name: "description", widget: "text", required: false }
+      - { label: "본문", name: "body", widget: "markdown" }

@@ -1,0 +1,58 @@
+{
+  "site": {
+    "title": "Coalacoding",
+    "base_url": "https://coalacoding.com",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.png",
+    "logo": "/images/logo.png",
+    "logo_darkmode": "/images/logo-darkmode.png",
+    "logo_width": "100",
+    "logo_height": "30",
+    "logo_text": "Coalacoding"
+  },
+
+  "settings": {
+    "search": true,
+    "sticky_header": true,
+    "theme_switcher": true,
+    "default_theme": "system",
+    "pagination": 2,
+    "summary_length": 200,
+    "blog_folder": "posts/design"
+  },
+
+  "announcement": {
+    "enable": false,
+    "content": "<span class='text-center block'>♥️ Loving Astroplate? <a class='underline' href='https://github.com/zeon-studio/astroplate' target='_blank' rel='noopener'>Please ⭐️ on Github</a></span>",
+    "expire_days": 7
+  },
+
+  "params": {
+    "contact_form_action": "#",
+    "copyright": "Coalacoding.com"
+  },
+
+  "navigation_button": {
+    "enable": false,
+    "label": "Github",
+    "link": "https://github.com/zeon-studio/astroplate"
+  },
+
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": "GTM-XXXXXX"
+  },
+
+  "disqus": {
+    "enable": false,
+    "shortname": "themefisher-template",
+    "settings": {}
+  },
+
+  "metadata": {
+    "meta_author": "김경아",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "IT기술 블로그"
+  }
+}

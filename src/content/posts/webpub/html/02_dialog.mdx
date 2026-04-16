@@ -1,0 +1,68 @@
+---
+title: "02_dialog"
+draft: false
+---
+
+🔗[https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog)
+
+모달팝업을 태그로 구현할수 있다.
+esc 키 를 누르면 창닫기 기능도 지원 한다.
+1. 기본형 구현
+
+```html
+<dialog open>
+  <p>스크립트 안써도 정말 된다구?</p>
+  <form method="dialog">
+    <button>OK</button>
+  </form>
+</dialog>
+```
+
+  [실행화면](https://qwerewqwerew.github.io/source/html/1_dialog/01.html)
+  ok버튼 클릭시 창이 닫힌다.
+1. 오버레이 배경추가
+
+```html
+<dialog>
+  <button autofocus>Close</button>
+  <p>이번엔 배경색 넣기</p>
+</dialog>
+<button>얍얍</button>
+```
+
+
+```css
+::backdrop {
+  background-image: linear-gradient(
+    45deg,
+    magenta,
+    rebeccapurple,
+    dodgerblue,
+    green
+  );
+  opacity: 0.75;
+}
+```
+
+  `::backdrop `선택자는 dialog 요소의 배경색을 선택할수 있다.
+  아주 약간의 자바스크립트를 추가한다
+
+```javascript
+const dialog = document.querySelector("dialog");
+const showButton = document.querySelector("dialog + button");
+const closeButton = document.querySelector("dialog button");
+
+// "Show the dialog" button opens the dialog modally
+showButton.addEventListener("click", () => {
+  dialog.showModal();
+});
+
+// "Close" button closes the dialog
+closeButton.addEventListener("click", () => {
+  dialog.close();
+});
+```
+
+  showModal(), close() 는 dialog api 가 제공하는 메서드이다.
+[실행화면](https://qwerewqwerew.github.io/source/html/1_dialog/02.html)
+

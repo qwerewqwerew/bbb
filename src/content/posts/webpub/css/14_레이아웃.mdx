@@ -1,0 +1,3099 @@
+---
+title: "14_레이아웃"
+draft: false
+---
+
+
+<Notice type="info">
+📢 이미지다운로드
+</Notice>
+
+
+  [https://developer.mozilla.org/ko/docs/Learn/CSS/CSS_layout/Introduction](https://developer.mozilla.org/ko/docs/Learn/CSS/CSS_layout/Introduction)
+
+## 01. float
+
+<Notice type="info">
+💡 **float 주의점**
+</Notice>
+
+    1. 상속X
+    1. 동위의 형제요소에 적용됨
+    1. float 은 해제 하지 않으면 다음 요소의 배치가 틀어짐
+      1. float:left  를 사용 했을때 clear:left 해제
+      1. float:right  를 사용 했을때 clear:right 해제
+      1. clear:both 양쪽방향 모두 해제
+  **float:left**
+
+![](/images/notion/14_레이아웃/01.png)
+
+
+<Accordion client:load title="1-1.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+    
+</style>
+</head> 
+<body>
+   <h1>금 연<br>일 지</h1>
+   <p><strong>첫날</strong>은 담배 냄새가 나지 않아서 좋았고, 다음 날은 <strong>눈</strong>이 맑아진 것 같아 좋았고 그 다음 날은 <strong>아들</strong>에게 당당하게 담배 피우지 말라고 말할 수 있어서 좋았다. 개인적인 기호를 법적으로만 관리할 수도 없는 것이고 금연을 일사불란하게 실행한다는 것은 말도 안되는 일이지만, 애연가들 덕분에 그들과 더불어 원치 않게 죽어가는 많은 사람들의 넋은 누가 달래야 할 것인가...</p>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="👁‍🗨 1-1.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>float</title>
+    <style type="text/css">
+      h1,p{
+        margin: 0;
+        padding: 0;
+      }
+      h1{
+        float:left;
+        margin:5px 10px 5px 0;
+        padding:3px 10px;
+        font-size: 200%;
+        background: brown;
+        color:#fff;
+      }
+      p{
+        width:500px;
+        text-align: justify;
+        color:darkgreen;
+      }
+      p strong{
+        font-size: 120%;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>금 연<br />일 지</h1>
+    <p>
+      <strong>첫날</strong>은 담배 냄새가 나지 않아서 좋았고, 다음 날은
+      <strong>눈</strong>이 맑아진 것 같아 좋았고 그 다음 날은
+      <strong>아들</strong>에게 당당하게 담배 피우지 말라고 말할 수 있어서
+      좋았다. 개인적인 기호를 법적으로만 관리할 수도 없는 것이고 금연을
+      일사불란하게 실행한다는 것은 말도 안되는 일이지만, 애연가들 덕분에 그들과
+      더불어 원치 않게 죽어가는 많은 사람들의 넋은 누가 달래야 할 것인가...
+    </p>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+  **1-2. float:right**
+
+![](/images/notion/14_레이아웃/02.png)
+
+
+<Accordion client:load title="1-2">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+
+</style>
+</head> 
+<body>
+    <h3>써니초록농장 - 연꽃과 함께 포근하고 건강하게...</h3>
+    <div class="toomany">
+        <div class="lotus">
+            <img src="img/lotus.png" width="100%" alt="연꽃">
+            <p>쌍떡잎식물 미나리아재비목 연꽃과 연꽃속의 여러해살이 식물. 부용(芙蓉)이라고도 부른다.</p>
+        </div>
+        <p> 꽃말은 소외된 사랑.<br>
+        연꽃(Nelumbo)과 수련(Nymphaea)은 학술적 기준으로 목 단위가 완전히 다릅니다. 흔히 생각하는 연꽃은 프로테아목 연꽃과이고 수련은 수련목 수련과입니다. 인도가 원산지인 연꽃은 연못 위에 둥둥 떠 있는 수생식물이라는 이미지만 떠올리기 쉽지만, 실은 논이나 늪지의 진흙 속에서도 자라고 관상용뿐만 아니라 식용, 약용으로 쓰이기도 해서 연의 줄기인 연근은 반찬으로 자주 이용됩니다. 이런 까닭으로 가끔 여름철 농촌에 가면 벼 대신에 연꽃을 대량으로 재배하는 곳을 찾을 수 있는데 꽃도 아름답고 향기도 좋아서 축제도 자주 열립니다.<br>
+        이집트 원산인 수련과의 구별법은, 연꽃은 잎과 꽃이 모두 수면 위로 튀어나와 있지만 수련은 잎과 꽃이 모두 수면에 바짝 붙어 있고, 연꽃 씨앗은 생명력이 대단한데, 오래된 연꽃이 발아한 사례도 있습니다.<br>
+        전라북도 전주에 큰 연꽃 연못이 있고 중앙에 전망대도 있습니다. 자세히 들여다보면 빨려 들어갈 수 있으니 주의 요망! 서울에는 봉원사나 조계사 등 연꽃 축제가 열리는 시즌이 있습니다.</p>
+    </div>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="1-2">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>float</title>
+    <style type="text/css">
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      h3 {
+        padding: 10px 70px 10px;
+        border-bottom: 1px dotted #aaa;
+        color: #357;
+      }
+      .toomany {
+        width: 75%;
+        max-width: 600px;
+        margin:20px;
+        text-align: justify;
+      }
+      .lotus{
+        float: right;
+        width:150px;
+        padding:10px;
+        border:1px solid #aaa;
+        margin-left: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3>써니초록농장 - 연꽃과 함께 포근하고 건강하게...</h3>
+    <div class="toomany">
+      <div class="lotus">
+        <img src="img/lotus.png" width="100%" alt="연꽃" />
+        <p>
+          쌍떡잎식물 미나리아재비목 연꽃과 연꽃속의 여러해살이 식물.
+          부용(芙蓉)이라고도 부른다.
+        </p>
+      </div>
+      <p>
+        꽃말은 소외된 사랑.<br />
+        연꽃(Nelumbo)과 수련(Nymphaea)은 학술적 기준으로 목 단위가 완전히
+        다릅니다. 흔히 생각하는 연꽃은 프로테아목 연꽃과이고 수련은 수련목
+        수련과입니다. 인도가 원산지인 연꽃은 연못 위에 둥둥 떠 있는
+        수생식물이라는 이미지만 떠올리기 쉽지만, 실은 논이나 늪지의 진흙
+        속에서도 자라고 관상용뿐만 아니라 식용, 약용으로 쓰이기도 해서 연의
+        줄기인 연근은 반찬으로 자주 이용됩니다. 이런 까닭으로 가끔 여름철 농촌에
+        가면 벼 대신에 연꽃을 대량으로 재배하는 곳을 찾을 수 있는데 꽃도
+        아름답고 향기도 좋아서 축제도 자주 열립니다.<br />
+        이집트 원산인 수련과의 구별법은, 연꽃은 잎과 꽃이 모두 수면 위로
+        튀어나와 있지만 수련은 잎과 꽃이 모두 수면에 바짝 붙어 있고, 연꽃 씨앗은
+        생명력이 대단한데, 오래된 연꽃이 발아한 사례도 있습니다.<br />
+        전라북도 전주에 큰 연꽃 연못이 있고 중앙에 전망대도 있습니다. 자세히
+        들여다보면 빨려 들어갈 수 있으니 주의 요망! 서울에는 봉원사나 조계사 등
+        연꽃 축제가 열리는 시즌이 있습니다.
+      </p>
+    </div>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+  
+
+---
+
+
+#### 1-3 문제
+
+![](/images/notion/14_레이아웃/03.png)
+
+
+<Accordion client:load title="1-3">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+
+    }
+</style>
+</head> 
+<body>
+    <h1>나의 아름다운 정원</h1>
+    <p>사람들이 선호하는 꽃들은 어떤 것들일까.. <br>
+	   아마 스스로에게 <strong>자신감을 북돋워 주는</strong> 표정 있는 꽃들일 것이다. </p>
+	<ul class="gallery">
+	   <li><h3>튜울립</h3>
+	      <p>너무 화려하지 않으며 고귀한 느낌을 가지고 있다. 붉은 색이 단연 으뜸이며 한 송이만 있어도 빼어나다.</p></li>
+	   <li><h3>제비꽃</h3>
+	      <p>드물게 푸른색을 띠고 있으며 작지만 시원해 보이는 어린 꽃이라고 할 수 있다. 여럿이 함께 있을 때 더욱 아름답다.</p></li>
+	   <li><h3>호박꽃</h3>
+           <p>색도 모양도 화려하며 이름과 걸맞지 않게 아름다운 꽃으로 매우 완숙한 이미지를 풍기는 꽃이다.</p></li>
+	   <li><h3>해바라기</h3>
+	      <p>태양만 바라보는 일편단심의 꽃으로 얼굴이 큰 편에 속하며 송이가 적어야 제격이다.</p></li>
+	</ul>	
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+#### 1-4 clear-1
+
+<Notice type="info">
+💡 **float 은 해제 하지 않으면 다음 요소의 배치가 틀어짐**
+</Notice>
+
+
+### 문제상황1 - 형제요소**
+**
+      😢😢😢😢**문제 상황 발생 스샷**😢😢😢
+
+![float 으로 레이아웃을 배치후 다음 요소에 clear 를 하지 않으면 문제 발생함](/images/notion/14_레이아웃/04.png)
+
+    
+
+#### 😊😊 형제 요소 간 float 해제하기 → 다음 요소에 clear !!
+
+    ✨ **clear 속성 과 값의 사용법**
+      1. clear:left ⇒ float:left  를 사용 했을때  해제
+      1. clear:right ⇒ float:right  를 사용 했을때 해제
+      1. clear:both ⇒ 양쪽방향 모두 해제
+    
+  
+
+![](/images/notion/14_레이아웃/05.png)
+
+
+<Accordion client:load title="1-4">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+		body { margin: 20px 30px; max-width: 800px;}
+    p { padding: 10px; text-align: justify; font-size: 13px; }
+    .skate { float: left; width: 38%; background: #ddd; }
+    .football { float: right; width: 55%; background: #ddd; }
+</style>
+</head> 
+<body>
+    <div class="skate">
+        <p>우리의 자랑 스포츠의 꽃 김은호 선수의 요즘 행보에 대해 일부의 사람들이 불만을 토로하고 있다. 그녀의 주류광고가 문제 된 것인데 그렇다면 김은호는 미성년자도 아닌데 왜 주류광고에 나오면 안 되고 다른 스타들은 되는... 이런 우스운 경우가 있을 수 있을까? 다른 스타들도 김은호처럼 소중한 우리의 스타고 김은호도 다른 사람들처럼 인형이 아닌 성인의 한 사람인데 말이다.</p>
+    </div>
+    <div class="football">
+        <p>스포츠스타 박지수는 스타라는 말이 좀 퇴폐적으로 여겨지던 시절 그 말을 완전히 깨끗이 세척해서 원래 뜻 그대로 만들어 놓은 사람이다. 사람이 어쩌면 저렇게 참될 수 있을까 라고 생각하게 한 장본인. 그의 과거와 현재의 행동거지를 보며 노력과 지성의 결정체라고 감탄해 마지않던 행복한 기억을 되살린다. 어떤 약보다도 강하고 부작용 없는 정신강장제가 되어준 진정한 스타인 그를 존경하지 않을 사람이 있을까, 과연!!!</p>
+    </div>
+    <div class="olympic">
+        <p>이번 올림픽은 기록에 남을 '판정번복 올림픽'이 될 것	같다. 김지훈 선수의 어이없는 실격을 바로잡기 위한 이의 제기가 이렇게 많은 말도 안 되는 판정번복의 길을 열어주다니 이래서 올림픽의 판정번복은 거의 없었나 보다. 이 일을 기뻐해야 할까 슬퍼해야 할까.. 아무도 억울하지 않은 진정한 판정이 올림픽에서만이라도 보여지기를... </p>
+    </div>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="1-4">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>float</title>
+    <style type="text/css">
+      body {
+        margin: 20px 30px;
+        max-width: 800px;
+      }
+      p {
+        padding: 10px;
+        text-align: justify;
+        font-size: 13px;
+      }
+      .skate {
+        float: right;
+        width: 38%;
+        background: #ddd;
+      }
+      .football {
+        float: right;
+        width: 55%;
+        background: #ddd;
+      }
+**      .olympic{
+        clear:both;
+        background: #cff;
+      }**
+    </style>
+  </head>
+  <body>
+    <div class="skate">
+      <p>
+        우리의 자랑 스포츠의 꽃 김은호 선수의 요즘 행보에 대해 일부의 사람들이
+        불만을 토로하고 있다. 그녀의 주류광고가 문제 된 것인데 그렇다면 김은호는
+        미성년자도 아닌데 왜 주류광고에 나오면 안 되고 다른 스타들은 되는...
+        이런 우스운 경우가 있을 수 있을까? 다른 스타들도 김은호처럼 소중한
+        우리의 스타고 김은호도 다른 사람들처럼 인형이 아닌 성인의 한 사람인데
+        말이다.
+      </p>
+    </div>
+    <div class="football">
+      <p>
+        스포츠스타 박지수는 스타라는 말이 좀 퇴폐적으로 여겨지던 시절 그 말을
+        완전히 깨끗이 세척해서 원래 뜻 그대로 만들어 놓은 사람이다. 사람이
+        어쩌면 저렇게 참될 수 있을까 라고 생각하게 한 장본인. 그의 과거와 현재의
+        행동거지를 보며 노력과 지성의 결정체라고 감탄해 마지않던 행복한 기억을
+        되살린다. 어떤 약보다도 강하고 부작용 없는 정신강장제가 되어준 진정한
+        스타인 그를 존경하지 않을 사람이 있을까, 과연!!!
+      </p>
+    </div>
+    <div class="olympic">
+      <p>
+        이번 올림픽은 기록에 남을 '판정번복 올림픽'이 될 것 같다. 김지훈 선수의
+        어이없는 실격을 바로잡기 위한 이의 제기가 이렇게 많은 말도 안 되는
+        판정번복의 길을 열어주다니 이래서 올림픽의 판정번복은 거의 없었나 보다.
+        이 일을 기뻐해야 할까 슬퍼해야 할까.. 아무도 억울하지 않은 진정한 판정이
+        올림픽에서만이라도 보여지기를...
+      </p>
+    </div>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+#### 1-5 clear-2
+
+<Notice type="info">
+💡 
+</Notice>
+
+
+### 문제상황2 - 자식요소**
+**
+      😢😢😢😢**문제 상황 발생 스샷**😢😢😢
+
+![](/images/notion/14_레이아웃/06.png)
+
+    
+
+#### 😊😊 부모 자식 간 float 해제하기 
+    ✨ ** 5가지 방법 !!
+**
+      1. **부모 요소에 width, height 지정**
+        1. *부모의 크기가 가변적으로 변형안됨*
+
+      1. **float 된 자식 요소의 마지막에 빈 요소를 추가하고  clear:both 를 줌**
+        1. *코드가 길어져서 불편함
+*
+      1. **부모요소에 :after 를 추가하고 clear 적용**
+        1. *부모마다 선언해야 해서 불편*
+
+```css
+.부모요소::after{
+        content:'';
+        clear: both;
+        display: block;
+      }
+```
+
+      1. 🥇 **clear 속성을 가진 전용 클래스를 선언하고 해당 요소에 적용**
+
+```css
+p{float:left}
+.cf::after{
+        content: '';
+        clear: both;
+        display: block;
+      }
+```
+
+
+```html
+<div class="mydrink cf">
+	<p class="greentea"></p>
+  <p class="coffee"></p>
+<div>
+```
+
+      
+      1. 🥇 **부모에 overflow 적용**
+        1. *세로 스크롤이 있는 박스에는 사용할 수 없음*
+
+```css
+.mydrink{overflow:auto;}
+```
+
+      1. float 된 요소의 형제를 float 시킴
+      
+    
+
+![](/images/notion/14_레이아웃/07.png)
+
+
+<Accordion client:load title="1-5">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+.mydrink { 
+        max-width: 800px; padding: 30px;
+        border: 5px solid #bbb; background: #eee; 
+    }
+	h1 { margin: 0 0 10px; text-align: center; }
+	p { 
+        box-sizing: border-box; padding: 15px 25px; 
+        text-align: justify; background: rgba(255,255,255,0.8);
+    }
+	.greentea { float: left; width: 47%; border: 3px solid green; }
+	.coffee { float: right; width: 47%; border: 3px solid #a50; }
+</style>
+</head> 
+<body>
+  <div class="mydrink">
+    <h1>녹차와 커피</h1>
+    <p class="greentea">
+	녹차는 은은한 향을 좋아하는 사람들이 애용하는 차이다. 녹차를 마실 줄 모르는 사람들은 티백들을 모두 뜯어 주전자에 넣고 끊이기도 하는데 강한 차의 향기도 견디기 힘들겠지만 보관도 힘들고 그때그때 방금 끓인 듯한 맛을 느끼지 못하게 되며 진한 카페인 덕에 밤에 잠들기도 힘들 것이다.</p>
+    <p class="coffee">
+	커피는 독한 향을 좋아하는 사람도 매우 좋아하며 심한 경우 태어나기 전부터 커피를 마신 듯 강한 중독 증세를 보이는 경우가 많다. 심지어 원두를 씹어서 향에 자신을 담그는 사람도 있고 설탕, 시럽 등 다른 조미를 절대로 허락하지 않는 오직 커피맛만을 고집하는 마니아들이 늘고 있다.</p>
+  </div>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="1-5">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>float</title>
+    <style type="text/css">
+      .mydrink {
+        /* max-width: 800px; */
+        /* height: 500px; */
+        padding: 30px;
+        border: 5px solid #bbb;
+        background: #eee;
+      }
+      h1 {
+        margin: 0 0 10px;
+        text-align: center;
+      }
+      p {
+        box-sizing: border-box;
+        padding: 15px 25px;
+        text-align: justify;
+        background: rgba(255, 255, 255, 0.8);
+      }
+      .greentea {
+        float: left;
+        width: 47%;
+        border: 3px solid green;
+      }
+      .coffee {
+        float: right;
+        width: 47%;
+        border: 3px solid #a50;
+      }
+      /* .mydrink div{
+        clear: both;
+      } */
+      /* .mydrink::after{
+        content:'';
+        clear: both;
+        display: block;
+      } */
+      .cf::after{
+        content: '';
+        clear: both;
+        display: block;
+      }
+      .mydrink{
+        overflow: auto;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mydrink cf">
+      <h1>녹차와 커피</h1>
+      <p class="greentea">
+        녹차는 은은한 향을 좋아하는 사람들이 애용하는 차이다. 녹차를 마실 줄
+        모르는 사람들은 티백들을 모두 뜯어 주전자에 넣고 끊이기도 하는데 강한
+        차의 향기도 견디기 힘들겠지만 보관도 힘들고 그때그때 방금 끓인 듯한 맛을
+        느끼지 못하게 되며 진한 카페인 덕에 밤에 잠들기도 힘들 것이다.
+      </p>
+      <p class="coffee">
+        커피는 독한 향을 좋아하는 사람도 매우 좋아하며 심한 경우 태어나기 전부터
+        커피를 마신 듯 강한 중독 증세를 보이는 경우가 많다. 심지어 원두를 씹어서
+        향에 자신을 담그는 사람도 있고 설탕, 시럽 등 다른 조미를 절대로 허락하지
+        않는 오직 커피맛만을 고집하는 마니아들이 늘고 있다.
+      </p>
+      
+    </div>
+
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+![](/images/notion/14_레이아웃/08.png)
+
+
+<Accordion client:load title="ex2-70.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+
+</style>
+</head> 
+<body>
+    <div class="contents">
+	    <ul class="lnb">
+		    <li><a href="#">warming up</a></li>
+		    <li><a href="#">Reflection 안무</a></li>
+		    <li><a href="#">Take me as I am 안무</a></li>
+        </ul>
+	    <p class="playing">
+		    - 피에로 처럼 머리 왼쪽으로 반동 그다음 바로 선다.
+			- 태옆 풀린 인형처럼 무릎과 두 팔 앞으로 구부린다.
+			- 펴면서 왼쪽으로 몸과 고개 까딱.
+			- 오른팔만 ㄴ자로 들었다가 반대로 떨어뜨린 다음 내림.
+			- 머리 바로, 오른 무릎 바로, 다음 허리 바로.
+			- 앞으로 나가며 오른팔이 왼팔 감쌌다가 오른팔부터 들어 담 넘기
+			- 뛰어 내리기
+			- 왼쪽 다리로 낮은 담 넘기
+			- 나무 아래로 나가기
+			- 두 손으로 위에서 아래로 숲 헤치고 나가기.
+			- 두 손으로 왼쪽에서 오른쪽으로 숲 헤치기.
+			- 밧줄 잡고 노 젓기
+		</p>
+	</div>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="👁‍🗨ex2-70.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>float</title> 
+<style type="text/css">
+    li{ list-style-type: none; }
+    .contents { max-width: 800px; background: #ddd; overflow: auto; }
+    .lnb { 
+        float: left; width: 25%; padding: 10px; 
+        box-sizing: border-box; 
+    }
+    .lnb li a { color: darkblue; }
+    .playing { 
+        float: right; width: 75%; 
+        padding: 10px; border-left: 1px solid #ccc; 
+        box-sizing: border-box; }
+</style>
+</head> 
+<body>
+    <div class="contents">
+	    <ul class="lnb">
+		    <li><a href="#">warming up</a></li>
+		    <li><a href="#">Reflection 안무</a></li>
+		    <li><a href="#">Take me as I am 안무</a></li>
+        </ul>
+	    <p class="playing">
+		    - 피에로 처럼 머리 왼쪽으로 반동 그다음 바로 선다.
+			- 태옆 풀린 인형처럼 무릎과 두 팔 앞으로 구부린다.
+			- 펴면서 왼쪽으로 몸과 고개 까딱.
+			- 오른팔만 ㄴ자로 들었다가 반대로 떨어뜨린 다음 내림.
+			- 머리 바로, 오른 무릎 바로, 다음 허리 바로.
+			- 앞으로 나가며 오른팔이 왼팔 감쌌다가 오른팔부터 들어 담 넘기
+			- 뛰어 내리기
+			- 왼쪽 다리로 낮은 담 넘기
+			- 나무 아래로 나가기
+			- 두 손으로 위에서 아래로 숲 헤치고 나가기.
+			- 두 손으로 왼쪽에서 오른쪽으로 숲 헤치기.
+			- 밧줄 잡고 노 젓기
+		</p>
+	</div>
+</body> 
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+#### 01. 레이아웃01
+
+<Notice type="info">
+💡 #wrap width:500px;
+</Notice>
+
+
+![](/images/notion/14_레이아웃/09.png)
+
+
+<Accordion client:load title="layout01-1.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>layout</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      #wrap {
+        width: 500px;
+        background: gray;
+      }
+      #header {
+        background: red;
+      }
+      #container {
+        background-color: rgb(159, 168, 248);
+      }
+      #container nav {
+        float: left;
+        width:100px;
+        background: #fff000;
+      }
+      #container nav li{
+        float:left;
+        list-style: none;
+        background-color: blue;
+      }
+      #container section {
+        float: left;
+        width: 300px;
+      }
+      #container aside {
+        float: left;
+        width:100px;
+        background: #00ff95;
+      }
+      #footer {
+        background-color: aqua;
+      }
+      .clear::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <header id="header">header</header>
+      <div id="container" class="clear">
+        <nav></nav>
+        <section>section</section>
+        <aside>aside</aside>
+      </div>
+      <footer id="footer">footer</footer>
+    </div>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+
+![](/images/notion/14_레이아웃/10.png)
+
+
+<Accordion client:load title="layout01-2.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>layout</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+      #wrap {
+        width: 500px;
+        background: gray;
+      }
+      ul {
+        list-style: none;
+      }
+
+      #header {
+        background: red;
+      }
+      #header h1 {
+        float: left;
+      }
+      #header ul {
+        float: right;
+      }
+      #header ul li {
+        float: left;
+      }
+      #header ul li a {
+        padding: 10px;
+        background: yellow;
+        display: block;
+      }
+      #container {
+        background-color: rgb(159, 168, 248);
+      }
+      #container nav {
+        float: left;
+        width: 100px;
+        background: #fff000;
+      }
+      #container nav li {
+        float: left;
+        list-style: none;
+        background-color: #970c80;
+        margin:0 3px;
+      }
+      #container section {
+        float: left;
+        width: 300px;
+      }
+      #container aside {
+        float: left;
+        width: 100px;
+        background: #00ff95;
+      }
+      #footer {
+        background-color: aqua;
+      }
+      .clear::after {
+        content: "";
+        display: block;
+        clear: both;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <header id="header" class="clear">
+        <h1>Logo</h1>
+        <ul>
+          <li><a href="">test</a></li>
+          <li><a href="">test</a></li>
+          <li><a href="">test</a></li>
+          <li><a href="">test</a></li>
+        </ul>
+      </header>
+      <div id="container" class="clear">
+        <nav>
+          <ul>
+            <li><a href="">m1</a></li>
+            <li><a href="">m1</a></li>
+            <li><a href="">m1</a></li>
+          </ul>
+        </nav>
+        <section>section</section>
+        <aside>aside</aside>
+      </div>
+      <footer id="footer">footer</footer>
+    </div>
+  </body>
+</html>
+```
+
+
+</Accordion>
+
+  
+
+---
+
+
+#### 02. 레이아웃02
+
+<Notice type="info">
+💡 ****
+</Notice>
+
+    - 전체 박스의 크기
+    - #wrap
+h 550 w 700
+    - header
+h 100 w 700
+    - footer
+h 50  w 700
+    - main
+h 400 w 700
+    **작은박스 한개의 크기는 100x100**
+
+---
+
+  
+
+![](/images/notion/14_레이아웃/11.png)
+
+
+<Accordion client:load title="완성코드">
+
+
+---
+
+
+<Notice type="info">
+💡 
+</Notice>
+
+
+### 1. html 코딩순서 
+  1. **#wrap>(header+main+footer)**
+  1. **main>#left.fl+#center.fl+#right.fl**
+  1. **#left.fl>.box1_1.bg1*4**
+    - .bg1의  값을 bg2로 수정한다. 
+  1. **#right>.box1_1.bg1*2+.box2_1.bg3**
+  1. **#center>.box2_5.bg3*2**
+    - .bg3 중 한개를 bg4로 수정
+
+### 2. css 코딩순서 
+  1. 상위 요소 순으로 크기 지정
+    - **#wrap**
+    - **header**
+    - main
+    - **footer**
+  1. 두번째 뎁스 요소의 크기지정 
+    - **#left.fl**
+    - **#center.fl**
+    - **#right.fl**
+  1. 세번째 뎁스 요소 크기지정
+    - **.box1_1**
+    - **.box2_1**
+    - **.box2_5**
+  1. 배경색 지정
+    - .**bg1**
+    - .**bg2**
+    - .**bg3**
+    - .**bg4**
+
+---
+
+
+</Accordion>
+
+
+![테두리를 추가하시오.](/images/notion/14_레이아웃/12.png)
+
+
+---
+
+
+<Accordion client:load title="리소스">
+
+너비 600px
+
+```html
+10 Useful Things You Can Learn In Les Than 10 Minutes
+How To Win A Fight — In a fight, non experienced…
+```
+
+
+![](/images/notion/14_레이아웃/13.png)
+
+
+</Accordion>
+
+
+![](/images/notion/14_레이아웃/14.png)
+
+
+---
+
+
+## 02. [position](https://developer.mozilla.org/ko/docs/Web/CSS/position)
+
+<Notice type="info">
+👁️‍🗨️ **요소를 좌표로 배치하는 position**
+</Notice>
+
+    1. **사용가능 속성값**
+      1. **static : 기본**
+      1. **relative : 상대좌표 → 자기 자신의 좌측상단**
+      1. **absolute : 절대좌표 → 브라우저 좌측상단**
+      1. **sticky : **[**스크롤시 고정**](https://github.com/w3c/csswg-drafts/issues/865)
+      1. **fixed : 고정**
+    1. **top, left, right, bottom 으로 위치값지정**
+    1. **z-index 로 깊이지정**
+      1. z-index 는 값이 클수록 먼저보임
+
+---
+
+
+<Notice type="info">
+💡 **부모에 static 이 아닌 다른 position 속성값을 넣으면 absolute인 자식은 부모요소 기준으로 배치됨**
+</Notice>
+
+
+---
+
+  
+
+#### 2-1-시작코드
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>poistion</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		.container {
+			height: 300px;
+			width: 500px;
+			border: 3px solid #000;
+		}
+
+		.box {
+			width: 100px;
+			height: 100px;
+		}
+
+		.box:nth-child(1) {
+			background-color: red;
+		}
+
+		.box:nth-child(2) {
+			background-color: green;
+		}
+
+		.box:nth-child(3) {
+			background-color: blue;
+		}
+	</style>
+</head>
+
+<body>
+	<h2>Lorem ipsum dolor amet</h2>
+	<div class="container">
+		<div class="box"></div>
+		<div class="box"></div>
+		<div class="box"></div>
+	</div>
+	<h2>Lorem ipsum dolor amet</h2>
+</body>
+
+</html>
+```
+
+
+#### 2-2-absolute
+
+![](/images/notion/14_레이아웃/15.png)
+
+
+![](/images/notion/14_레이아웃/15.png)
+
+
+#### 2-3-relative
+    2-2의 문제 해결
+
+![](/images/notion/14_레이아웃/16.png)
+
+
+#### 2-4-overflow로 해결하기
+    
+
+#### 2-5-sticky
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+	<title>Positions</title>
+	<style>
+		.container {
+			background-color: orangered;
+			width: 700px;
+			height: 600px;
+		}
+
+		.box {
+			width: 350px;
+			height: 100px;
+			font-size: 25px;
+			color: #fff;
+		}
+
+		.box-1 {
+			background-color: green;
+		}
+
+		.box-2 {
+			background-color: royalblue;
+		}
+
+		.box-3 {
+			background-color: grey;
+		}
+
+		/* sticky: 스크롤이 되면 부모의 높이가 화면에 보일때 까지 자기자리에서 고정됨*/
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="box box-1">Box 1</div>
+		<div class="box box-2">Box 2</div>
+		<div class="box box-3">Box 3</div>
+	</div>
+	<p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque cumque sapiente libero corporis ab molestias quod laboriosam nemo quasi placeat, atque illo quo soluta blanditiis sed quos. Neque placeat quis corrupti blanditiis, ut, ratione earum nesciunt voluptates, totam nulla est iusto nobis non quod! Sapiente, ex labore assumenda veniam ipsa placeat ab, sint, ad quod architecto libero accusantium cum minima repellat voluptatem maiores inventore praesentium. Laboriosam libero veritatis temporibus unde illo quidem sint vel, amet, omnis porro, doloribus sapiente cupiditate est. Numquam eveniet beatae dolorem consequatur, tempora eum ullam aliquam culpa iste minus sit reiciendis, qui incidunt, voluptate totam praesentium odio. Distinctio sapiente quasi soluta eveniet autem in! Expedita explicabo vero esse! A, quam cumque excepturi nobis repellendus ducimus natus maiores sint! Expedita, sequi unde labore dolore consectetur quod ut magnam veniam corrupti eum reprehenderit quibusdam sunt culpa quisquam neque suscipit beatae. Quaerat doloribus aliquam eum perspiciatis facilis, ad labore et laudantium non tenetur dolores repellat dolorem cum fugiat fugit numquam est eveniet ut. Omnis reprehenderit cum ratione quis inventore tempora, veniam excepturi deserunt autem neque, eum assumenda vel totam corporis natus ducimus. Expedita odio facere perferendis porro laborum necessitatibus velit. Placeat repellendus dolore veniam maiores rem quos suscipit aliquid nam impedit asperiores doloremque exercitationem aspernatur alias porro iste quas magnam molestiae delectus cupiditate cum deleniti, in architecto! Ducimus quis blanditiis autem at tempore eaque! Quos similique nam totam atque, necessitatibus, quo beatae vero, eos veritatis molestiae praesentium amet! Quis consectetur assumenda temporibus nulla eveniet exercitationem quos iste impedit ea, nihil possimus distinctio qui eos sapiente, similique itaque? Reiciendis illo sed praesentium sapiente optio, et distinctio aliquam explicabo eos facilis eaque tempora amet provident suscipit enim autem dolorum molestias maiores iste, accusantium inventore ea doloremque sequi repudiandae. Obcaecati quidem beatae nihil veniam quod praesentium impedit pariatur, cumque explicabo ab deserunt a repudiandae. Fugit consequuntur optio repellendus fugiat atque? Odio cumque obcaecati ex voluptas a voluptates delectus distinctio consequuntur, minima eligendi commodi, architecto unde dolores atque at ab praesentium eum exercitationem minus debitis nisi natus. Nesciunt saepe doloribus earum quos quam modi tempora a molestias voluptas dolorem, illum, eligendi voluptates quibusdam, laboriosam provident quis suscipit dolores ab incidunt odio eos eaque! Nobis, cumque vero? Consequatur perferendis quia debitis soluta saepe deserunt voluptatem reiciendis ducimus nemo amet nobis laudantium animi ab quae cumque laboriosam delectus tempore tenetur suscipit itaque modi, doloremque, ipsum voluptate! Quasi quibusdam veritatis natus asperiores praesentium delectus explicabo quia culpa, iusto, nisi, dolorem non laudantium exercitationem accusamus sequi odit velit dolor repudiandae aperiam. Accusantium sit modi sint repellendus exercitationem placeat inventore minima reprehenderit quos, obcaecati dolores maxime eum ducimus consectetur ut cupiditate non accusamus optio culpa voluptatibus in omnis a. Facere excepturi accusamus itaque quis aliquid reiciendis quo. Esse nemo maiores, sequi, quidem deleniti in nostrum possimus ipsa quaerat facere corrupti exercitationem ducimus inventore dolor odio porro hic doloribus architecto accusamus minus soluta molestias neque! Officiis excepturi veniam alias nihil ad optio quas deserunt. Soluta culpa saepe, earum error dolorum autem recusandae necessitatibus optio dignissimos blanditiis excepturi laborum non. Alias officiis eius expedita perferendis aut mollitia temporibus aperiam necessitatibus facere accusamus cum quo, quas veritatis. Velit quasi ipsam accusamus, quisquam animi, mollitia minima veniam maxime ut soluta fuga alias illo ducimus officia facilis dolore! Voluptate a itaque optio beatae culpa ipsam sint laborum obcaecati voluptatum eaque, repellat dolorem perferendis. Quisquam, illo sit. Beatae esse totam excepturi iure reiciendis odio cupiditate incidunt dolor explicabo earum quam, dicta rerum corrupti quas veniam ratione libero autem iste alias nam aliquid? Sapiente perferendis beatae adipisci ab perspiciatis est incidunt molestias, accusantium repudiandae delectus quibusdam nihil odit placeat tenetur architecto eos consectetur ipsam impedit tempora nulla autem. Libero enim possimus officiis corporis aut, incidunt cumque? Unde, rerum sed saepe, cumque nesciunt ea ut voluptas corrupti nihil, inventore odit enim nam fugit commodi aspernatur soluta exercitationem sapiente necessitatibus iusto illo reprehenderit placeat esse expedita eos. Libero molestias inventore dolor, magni tempora iste corrupti quam tenetur reiciendis ad neque incidunt voluptatem voluptatibus. Doloremque consequuntur reiciendis ullam consectetur rerum sit inventore maxime? Enim voluptatibus esse necessitatibus. Laboriosam nulla non libero, beatae eius nam praesentium est excepturi corporis porro nostrum voluptates fugit blanditiis ipsam quis nobis. Dignissimos, voluptas ipsam. Molestias pariatur quibusdam dicta esse consequatur quasi nam fugit, itaque enim a velit accusantium perspiciatis quam? Iure debitis corrupti quae consequatur nam officiis dolores veniam alias facere in blanditiis labore non officia aut, culpa tempora distinctio omnis animi? Asperiores, exercitationem pariatur doloremque itaque vero voluptate quis blanditiis sapiente. Aut mollitia qui nisi iste dicta vero. Totam, accusantium voluptate laudantium id ipsam dolores eius cumque facilis dolore, ex vel! Eos nostrum numquam quos officia magni error! Provident laboriosam ratione consequatur ad fugit perferendis nulla similique, dolore eligendi asperiores dolores praesentium saepe eum sed unde quisquam. Sint veniam nemo at officiis doloremque facilis animi voluptates exercitationem aperiam, placeat itaque laborum, esse reiciendis ipsum repellat nisi officia est blanditiis? Soluta harum tempore laudantium nobis et ipsam quasi sapiente corporis debitis nostrum adipisci quibusdam numquam, temporibus laboriosam nisi ratione ipsum aut quis molestias dolorum tempora? Nobis rerum nam porro saepe alias, esse odio blanditiis aut explicabo sed ducimus ratione temporibus aspernatur perspiciatis ad. Temporibus id, architecto suscipit quam ducimus non officiis. Placeat molestias, laudantium possimus sunt quae delectus unde, earum odit, culpa nulla neque natus! Iure accusamus ipsa eum necessitatibus, nesciunt animi veritatis quia repellendus incidunt! Rerum optio expedita nisi, veritatis tenetur aliquid enim distinctio at aliquam laborum laboriosam, similique vero, beatae commodi dolores mollitia. Ab voluptatibus corporis, praesentium atque facilis quae impedit magni facere distinctio deleniti veritatis dicta recusandae, eum enim ipsum odit illum repudiandae sint. Voluptatum enim voluptates aperiam, iste aliquid earum sit aspernatur fugiat eveniet doloribus quas nobis quos sed maxime adipisci omnis blanditiis ducimus molestias neque hic corporis, ipsam eum veniam. Laboriosam necessitatibus, repellat eius, maiores tempora magnam ex eligendi non animi dicta atque, deleniti ipsum explicabo. Reprehenderit fugiat provident incidunt corporis ducimus blanditiis unde nihil quidem accusamus sit vel dolorum earum deserunt, quod ullam consequuntur optio, error nobis delectus! Odio expedita possimus, eveniet omnis ullam doloremque quas exercitationem vel officia enim ipsa, reprehenderit nihil maiores dicta quaerat eligendi sequi veritatis nulla, pariatur animi velit! Perferendis, dolorum cum. Nobis consequuntur sed obcaecati neque nostrum accusamus deleniti, dignissimos libero qui! Quisquam reprehenderit harum sunt perferendis quos enim minus laborum, id debitis fuga dolore, nisi, ex veritatis? Fugiat dignissimos id, corporis at labore aut vero blanditiis quibusdam tenetur veniam, nisi dolores libero ea. Quam perferendis distinctio saepe quasi facilis quas expedita officia similique ducimus necessitatibus, quidem dolores aspernatur, laborum sequi natus pariatur consequatur assumenda. Unde cum aut eius cumque suscipit aliquid numquam aliquam quisquam. Libero non repudiandae distinctio beatae illum. Corporis et fuga vero deleniti at corrupti deserunt, aspernatur officia. Dignissimos veniam consequatur, perspiciatis quidem corrupti, ab id quia obcaecati maxime incidunt accusantium iusto asperiores similique omnis voluptatem et. Possimus blanditiis incidunt, repellat cupiditate dolor totam nemo iste iusto ex nihil fugiat laborum mollitia veritatis illo esse ratione officia saepe. In quo laudantium dolores nam dignissimos dolore voluptate! Non, molestiae alias sit aut excepturi ipsam minus laudantium temporibus dolore id voluptate repellendus vero, quasi dolor consequuntur eius voluptatum explicabo nesciunt ab tempore minima incidunt? A quam ratione consectetur! Iure necessitatibus modi facilis tempore, consequuntur adipisci et. Vitae natus exercitationem ipsa, expedita vel ea nemo nam sed, dignissimos eum debitis accusamus? Quasi, tenetur nesciunt eius eveniet libero ut earum modi, soluta architecto facere neque mollitia quisquam eos similique doloribus ratione quis provident corrupti ab quod, non sunt. Itaque aperiam ullam quam, aspernatur necessitatibus quidem possimus! Perspiciatis sint adipisci eius blanditiis, dolor minus eveniet pariatur doloribus. Deleniti esse quod suscipit repellendus facilis, commodi quo, dolorem pariatur tempora tenetur, culpa earum dolorum. Explicabo iure delectus eos quo dignissimos officia voluptate sunt accusantium quas rem iusto reprehenderit, quaerat molestias at obcaecati, officiis id voluptatibus ratione nulla. Cupiditate voluptatum itaque eos! Blanditiis, reprehenderit non praesentium atque deleniti beatae provident quam unde aliquam natus ab quibusdam, quos impedit ipsum iure! Eius facilis, expedita magni veniam odit aspernatur reprehenderit ea ad deleniti officia suscipit labore iusto. Accusamus quasi vero tempore voluptatibus facilis magnam delectus reprehenderit est, consectetur expedita! Laboriosam, voluptates! Necessitatibus a quia doloremque autem, quisquam illo nulla inventore dolor velit non sequi voluptatem consequatur quos minima facere quae alias. Repellat debitis fuga aliquam quo ducimus placeat suscipit voluptatibus fugit harum enim delectus quaerat ab dolorum expedita adipisci est ea, illo ad laboriosam optio earum molestiae perspiciatis. Numquam officiis eius quidem quibusdam doloribus vitae placeat quod eos. Deserunt excepturi exercitationem quibusdam, dolor minus quasi facere impedit ipsum sequi necessitatibus expedita odio aut aliquam. Ipsam iusto maiores soluta culpa delectus explicabo. Itaque quod earum asperiores. Facere dolor veritatis dolorem dolores, sint, atque amet quisquam, cum illum eius architecto earum. Consequatur numquam recusandae rerum ab commodi perferendis. Eaque aut maxime minima voluptatem error optio non alias at, eos ab tempora quibusdam asperiores ad facere sequi laboriosam sunt fugiat, odit, earum labore eligendi quasi hic. Unde molestias dolor fuga dolorum labore, consectetur natus eos, consequatur aliquam similique quas hic itaque placeat reiciendis a architecto voluptatem accusamus ducimus! Alias quibusdam ad illo impedit. Maxime assumenda nam consectetur dolor, architecto neque eos quaerat veniam eius recusandae odio id earum optio sunt fugit officiis necessitatibus possimus. Inventore voluptate hic doloribus ex et dolores ipsum dolore delectus cum sunt sed, placeat saepe. Dolore veniam illum nisi perspiciatis blanditiis ullam tempore reiciendis. Aperiam provident facilis, non enim iure soluta atque fuga similique numquam beatae iusto qui. Reprehenderit commodi quibusdam nobis veritatis excepturi eveniet dicta, nemo ullam explicabo mollitia eos dolores pariatur? Quia dolorum sit molestiae laborum ab itaque alias dolores est pariatur dignissimos. Eos nihil eligendi magni laboriosam omnis incidunt labore eaque debitis sint, explicabo maiores rerum atque maxime rem. Ad voluptas eligendi assumenda, perferendis possimus architecto beatae fuga id vitae obcaecati illum molestias sapiente quia aspernatur odit soluta rerum nam cum in mollitia ab accusantium. Nulla earum error quia? Natus quibusdam quidem modi aliquid repellendus, ratione unde soluta ea accusantium nisi sunt, impedit accusamus! Repellat repudiandae rem similique maiores consectetur laborum impedit pariatur facere hic natus alias earum aliquam tenetur laboriosam obcaecati ipsum iusto consequatur itaque, at nulla, reprehenderit atque fuga voluptatem ipsa. Facere aliquam sit consequatur blanditiis suscipit autem nisi repellat, sapiente corrupti modi esse velit iure? Nobis omnis inventore aspernatur sit obcaecati fugit eius fuga exercitationem ipsam animi recusandae unde possimus reiciendis voluptatem accusantium amet eos, aliquam nesciunt voluptas itaque sint, atque, iusto architecto. Temporibus, animi vel obcaecati quam sint quisquam reiciendis mollitia alias, labore fugit vitae minima in dolore? Doloremque distinctio quidem in quae magnam nisi sequi itaque tempora eaque ab. Laboriosam, voluptatibus modi ratione sint, beatae quas nulla, quasi eveniet at tenetur laborum odio? Earum error, minus iusto ex iste debitis facere maiores eum vero voluptatum laboriosam incidunt amet libero modi tempora reprehenderit, a aliquam mollitia voluptatibus sequi tempore natus maxime similique. Eius accusamus officia voluptatum voluptatibus eos obcaecati quod quae et quia numquam, ab saepe minus. Et porro quam soluta voluptatum. Dolorum fugit vero atque minima sit voluptates. Error repellendus exercitationem beatae qui dolorem minus, repudiandae praesentium voluptates officia explicabo quos ratione deserunt animi at nisi reprehenderit consequatur alias illo distinctio libero. Tempora dolorum corrupti cupiditate ut quisquam consequuntur excepturi consequatur quod sequi quaerat, at velit explicabo deleniti, eveniet assumenda et libero officiis quasi facere quia laudantium odio. Aliquam optio unde adipisci quo aut totam. Delectus commodi soluta voluptate enim magnam, placeat molestias, nobis fugiat tempora rem facere culpa repudiandae eum dicta laboriosam. Temporibus, tempora dolores? Laborum ipsum magnam, sed repudiandae assumenda inventore a, quidem nisi consectetur dignissimos voluptas? Nemo sit rem hic ipsam aliquam suscipit incidunt impedit, quidem quisquam aut! Vel maiores ducimus fugit facere a, doloremque tempore? Minus, corporis vitae. Tempore recusandae error reiciendis veritatis ducimus nulla esse laudantium aliquid earum, unde eligendi, in accusantium aut ullam quis, doloribus excepturi. Accusantium, odit deleniti mollitia expedita eaque facilis, minima inventore recusandae ullam est illo velit adipisci maxime exercitationem consequuntur necessitatibus ex ad error! Iste unde reiciendis tenetur accusamus nemo aperiam, possimus aspernatur porro qui! Consequatur, ea! Cum, fugit. Iure repellendus dolores incidunt in excepturi tempore, possimus reprehenderit nisi fugiat. </p>
+</body>
+
+</html>
+```
+
+
+#### 2-6-fixed
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="X-UA-Compatible" content="ie=edge" />
+	<title>Positions</title>
+	<style>
+		.container {
+			background-color: orangered;
+			width: 700px;
+			height: 600px;
+		}
+
+		.box {
+			width: 350px;
+			height: 100px;
+			font-size: 25px;
+			color: #fff;
+		}
+
+		.box-1 {
+			background-color: green;
+		}
+
+		.box-2 {
+			background-color: royalblue;
+		}
+
+		.box-3 {
+			background-color: grey;
+		}
+
+		/* sticky: 스크롤이 되면 부모의 높이가 화면에 보일때 까지 자기자리에서 고정됨*/
+	</style>
+</head>
+
+<body>
+	<div class="container">
+		<div class="box box-1">Box 1</div>
+		<div class="box box-2">Box 2</div>
+		<div class="box box-3">Box 3</div>
+	</div>
+	<p> Lorem ipsum dolor sit amet consectetur adipisicing elit. Neque cumque sapiente libero corporis ab molestias quod laboriosam nemo quasi placeat, atque illo quo soluta blanditiis sed quos. Neque placeat quis corrupti blanditiis, ut, ratione earum nesciunt voluptates, totam nulla est iusto nobis non quod! Sapiente, ex labore assumenda veniam ipsa placeat ab, sint, ad quod architecto libero accusantium cum minima repellat voluptatem maiores inventore praesentium. Laboriosam libero veritatis temporibus unde illo quidem sint vel, amet, omnis porro, doloribus sapiente cupiditate est. Numquam eveniet beatae dolorem consequatur, tempora eum ullam aliquam culpa iste minus sit reiciendis, qui incidunt, voluptate totam praesentium odio. Distinctio sapiente quasi soluta eveniet autem in! Expedita explicabo vero esse! A, quam cumque excepturi nobis repellendus ducimus natus maiores sint! Expedita, sequi unde labore dolore consectetur quod ut magnam veniam corrupti eum reprehenderit quibusdam sunt culpa quisquam neque suscipit beatae. Quaerat doloribus aliquam eum perspiciatis facilis, ad labore et laudantium non tenetur dolores repellat dolorem cum fugiat fugit numquam est eveniet ut. Omnis reprehenderit cum ratione quis inventore tempora, veniam excepturi deserunt autem neque, eum assumenda vel totam corporis natus ducimus. Expedita odio facere perferendis porro laborum necessitatibus velit. Placeat repellendus dolore veniam maiores rem quos suscipit aliquid nam impedit asperiores doloremque exercitationem aspernatur alias porro iste quas magnam molestiae delectus cupiditate cum deleniti, in architecto! Ducimus quis blanditiis autem at tempore eaque! Quos similique nam totam atque, necessitatibus, quo beatae vero, eos veritatis molestiae praesentium amet! Quis consectetur assumenda temporibus nulla eveniet exercitationem quos iste impedit ea, nihil possimus distinctio qui eos sapiente, similique itaque? Reiciendis illo sed praesentium sapiente optio, et distinctio aliquam explicabo eos facilis eaque tempora amet provident suscipit enim autem dolorum molestias maiores iste, accusantium inventore ea doloremque sequi repudiandae. Obcaecati quidem beatae nihil veniam quod praesentium impedit pariatur, cumque explicabo ab deserunt a repudiandae. Fugit consequuntur optio repellendus fugiat atque? Odio cumque obcaecati ex voluptas a voluptates delectus distinctio consequuntur, minima eligendi commodi, architecto unde dolores atque at ab praesentium eum exercitationem minus debitis nisi natus. Nesciunt saepe doloribus earum quos quam modi tempora a molestias voluptas dolorem, illum, eligendi voluptates quibusdam, laboriosam provident quis suscipit dolores ab incidunt odio eos eaque! Nobis, cumque vero? Consequatur perferendis quia debitis soluta saepe deserunt voluptatem reiciendis ducimus nemo amet nobis laudantium animi ab quae cumque laboriosam delectus tempore tenetur suscipit itaque modi, doloremque, ipsum voluptate! Quasi quibusdam veritatis natus asperiores praesentium delectus explicabo quia culpa, iusto, nisi, dolorem non laudantium exercitationem accusamus sequi odit velit dolor repudiandae aperiam. Accusantium sit modi sint repellendus exercitationem placeat inventore minima reprehenderit quos, obcaecati dolores maxime eum ducimus consectetur ut cupiditate non accusamus optio culpa voluptatibus in omnis a. Facere excepturi accusamus itaque quis aliquid reiciendis quo. Esse nemo maiores, sequi, quidem deleniti in nostrum possimus ipsa quaerat facere corrupti exercitationem ducimus inventore dolor odio porro hic doloribus architecto accusamus minus soluta molestias neque! Officiis excepturi veniam alias nihil ad optio quas deserunt. Soluta culpa saepe, earum error dolorum autem recusandae necessitatibus optio dignissimos blanditiis excepturi laborum non. Alias officiis eius expedita perferendis aut mollitia temporibus aperiam necessitatibus facere accusamus cum quo, quas veritatis. Velit quasi ipsam accusamus, quisquam animi, mollitia minima veniam maxime ut soluta fuga alias illo ducimus officia facilis dolore! Voluptate a itaque optio beatae culpa ipsam sint laborum obcaecati voluptatum eaque, repellat dolorem perferendis. Quisquam, illo sit. Beatae esse totam excepturi iure reiciendis odio cupiditate incidunt dolor explicabo earum quam, dicta rerum corrupti quas veniam ratione libero autem iste alias nam aliquid? Sapiente perferendis beatae adipisci ab perspiciatis est incidunt molestias, accusantium repudiandae delectus quibusdam nihil odit placeat tenetur architecto eos consectetur ipsam impedit tempora nulla autem. Libero enim possimus officiis corporis aut, incidunt cumque? Unde, rerum sed saepe, cumque nesciunt ea ut voluptas corrupti nihil, inventore odit enim nam fugit commodi aspernatur soluta exercitationem sapiente necessitatibus iusto illo reprehenderit placeat esse expedita eos. Libero molestias inventore dolor, magni tempora iste corrupti quam tenetur reiciendis ad neque incidunt voluptatem voluptatibus. Doloremque consequuntur reiciendis ullam consectetur rerum sit inventore maxime? Enim voluptatibus esse necessitatibus. Laboriosam nulla non libero, beatae eius nam praesentium est excepturi corporis porro nostrum voluptates fugit blanditiis ipsam quis nobis. Dignissimos, voluptas ipsam. Molestias pariatur quibusdam dicta esse consequatur quasi nam fugit, itaque enim a velit accusantium perspiciatis quam? Iure debitis corrupti quae consequatur nam officiis dolores veniam alias facere in blanditiis labore non officia aut, culpa tempora distinctio omnis animi? Asperiores, exercitationem pariatur doloremque itaque vero voluptate quis blanditiis sapiente. Aut mollitia qui nisi iste dicta vero. Totam, accusantium voluptate laudantium id ipsam dolores eius cumque facilis dolore, ex vel! Eos nostrum numquam quos officia magni error! Provident laboriosam ratione consequatur ad fugit perferendis nulla similique, dolore eligendi asperiores dolores praesentium saepe eum sed unde quisquam. Sint veniam nemo at officiis doloremque facilis animi voluptates exercitationem aperiam, placeat itaque laborum, esse reiciendis ipsum repellat nisi officia est blanditiis? Soluta harum tempore laudantium nobis et ipsam quasi sapiente corporis debitis nostrum adipisci quibusdam numquam, temporibus laboriosam nisi ratione ipsum aut quis molestias dolorum tempora? Nobis rerum nam porro saepe alias, esse odio blanditiis aut explicabo sed ducimus ratione temporibus aspernatur perspiciatis ad. Temporibus id, architecto suscipit quam ducimus non officiis. Placeat molestias, laudantium possimus sunt quae delectus unde, earum odit, culpa nulla neque natus! Iure accusamus ipsa eum necessitatibus, nesciunt animi veritatis quia repellendus incidunt! Rerum optio expedita nisi, veritatis tenetur aliquid enim distinctio at aliquam laborum laboriosam, similique vero, beatae commodi dolores mollitia. Ab voluptatibus corporis, praesentium atque facilis quae impedit magni facere distinctio deleniti veritatis dicta recusandae, eum enim ipsum odit illum repudiandae sint. Voluptatum enim voluptates aperiam, iste aliquid earum sit aspernatur fugiat eveniet doloribus quas nobis quos sed maxime adipisci omnis blanditiis ducimus molestias neque hic corporis, ipsam eum veniam. Laboriosam necessitatibus, repellat eius, maiores tempora magnam ex eligendi non animi dicta atque, deleniti ipsum explicabo. Reprehenderit fugiat provident incidunt corporis ducimus blanditiis unde nihil quidem accusamus sit vel dolorum earum deserunt, quod ullam consequuntur optio, error nobis delectus! Odio expedita possimus, eveniet omnis ullam doloremque quas exercitationem vel officia enim ipsa, reprehenderit nihil maiores dicta quaerat eligendi sequi veritatis nulla, pariatur animi velit! Perferendis, dolorum cum. Nobis consequuntur sed obcaecati neque nostrum accusamus deleniti, dignissimos libero qui! Quisquam reprehenderit harum sunt perferendis quos enim minus laborum, id debitis fuga dolore, nisi, ex veritatis? Fugiat dignissimos id, corporis at labore aut vero blanditiis quibusdam tenetur veniam, nisi dolores libero ea. Quam perferendis distinctio saepe quasi facilis quas expedita officia similique ducimus necessitatibus, quidem dolores aspernatur, laborum sequi natus pariatur consequatur assumenda. Unde cum aut eius cumque suscipit aliquid numquam aliquam quisquam. Libero non repudiandae distinctio beatae illum. Corporis et fuga vero deleniti at corrupti deserunt, aspernatur officia. Dignissimos veniam consequatur, perspiciatis quidem corrupti, ab id quia obcaecati maxime incidunt accusantium iusto asperiores similique omnis voluptatem et. Possimus blanditiis incidunt, repellat cupiditate dolor totam nemo iste iusto ex nihil fugiat laborum mollitia veritatis illo esse ratione officia saepe. In quo laudantium dolores nam dignissimos dolore voluptate! Non, molestiae alias sit aut excepturi ipsam minus laudantium temporibus dolore id voluptate repellendus vero, quasi dolor consequuntur eius voluptatum explicabo nesciunt ab tempore minima incidunt? A quam ratione consectetur! Iure necessitatibus modi facilis tempore, consequuntur adipisci et. Vitae natus exercitationem ipsa, expedita vel ea nemo nam sed, dignissimos eum debitis accusamus? Quasi, tenetur nesciunt eius eveniet libero ut earum modi, soluta architecto facere neque mollitia quisquam eos similique doloribus ratione quis provident corrupti ab quod, non sunt. Itaque aperiam ullam quam, aspernatur necessitatibus quidem possimus! Perspiciatis sint adipisci eius blanditiis, dolor minus eveniet pariatur doloribus. Deleniti esse quod suscipit repellendus facilis, commodi quo, dolorem pariatur tempora tenetur, culpa earum dolorum. Explicabo iure delectus eos quo dignissimos officia voluptate sunt accusantium quas rem iusto reprehenderit, quaerat molestias at obcaecati, officiis id voluptatibus ratione nulla. Cupiditate voluptatum itaque eos! Blanditiis, reprehenderit non praesentium atque deleniti beatae provident quam unde aliquam natus ab quibusdam, quos impedit ipsum iure! Eius facilis, expedita magni veniam odit aspernatur reprehenderit ea ad deleniti officia suscipit labore iusto. Accusamus quasi vero tempore voluptatibus facilis magnam delectus reprehenderit est, consectetur expedita! Laboriosam, voluptates! Necessitatibus a quia doloremque autem, quisquam illo nulla inventore dolor velit non sequi voluptatem consequatur quos minima facere quae alias. Repellat debitis fuga aliquam quo ducimus placeat suscipit voluptatibus fugit harum enim delectus quaerat ab dolorum expedita adipisci est ea, illo ad laboriosam optio earum molestiae perspiciatis. Numquam officiis eius quidem quibusdam doloribus vitae placeat quod eos. Deserunt excepturi exercitationem quibusdam, dolor minus quasi facere impedit ipsum sequi necessitatibus expedita odio aut aliquam. Ipsam iusto maiores soluta culpa delectus explicabo. Itaque quod earum asperiores. Facere dolor veritatis dolorem dolores, sint, atque amet quisquam, cum illum eius architecto earum. Consequatur numquam recusandae rerum ab commodi perferendis. Eaque aut maxime minima voluptatem error optio non alias at, eos ab tempora quibusdam asperiores ad facere sequi laboriosam sunt fugiat, odit, earum labore eligendi quasi hic. Unde molestias dolor fuga dolorum labore, consectetur natus eos, consequatur aliquam similique quas hic itaque placeat reiciendis a architecto voluptatem accusamus ducimus! Alias quibusdam ad illo impedit. Maxime assumenda nam consectetur dolor, architecto neque eos quaerat veniam eius recusandae odio id earum optio sunt fugit officiis necessitatibus possimus. Inventore voluptate hic doloribus ex et dolores ipsum dolore delectus cum sunt sed, placeat saepe. Dolore veniam illum nisi perspiciatis blanditiis ullam tempore reiciendis. Aperiam provident facilis, non enim iure soluta atque fuga similique numquam beatae iusto qui. Reprehenderit commodi quibusdam nobis veritatis excepturi eveniet dicta, nemo ullam explicabo mollitia eos dolores pariatur? Quia dolorum sit molestiae laborum ab itaque alias dolores est pariatur dignissimos. Eos nihil eligendi magni laboriosam omnis incidunt labore eaque debitis sint, explicabo maiores rerum atque maxime rem. Ad voluptas eligendi assumenda, perferendis possimus architecto beatae fuga id vitae obcaecati illum molestias sapiente quia aspernatur odit soluta rerum nam cum in mollitia ab accusantium. Nulla earum error quia? Natus quibusdam quidem modi aliquid repellendus, ratione unde soluta ea accusantium nisi sunt, impedit accusamus! Repellat repudiandae rem similique maiores consectetur laborum impedit pariatur facere hic natus alias earum aliquam tenetur laboriosam obcaecati ipsum iusto consequatur itaque, at nulla, reprehenderit atque fuga voluptatem ipsa. Facere aliquam sit consequatur blanditiis suscipit autem nisi repellat, sapiente corrupti modi esse velit iure? Nobis omnis inventore aspernatur sit obcaecati fugit eius fuga exercitationem ipsam animi recusandae unde possimus reiciendis voluptatem accusantium amet eos, aliquam nesciunt voluptas itaque sint, atque, iusto architecto. Temporibus, animi vel obcaecati quam sint quisquam reiciendis mollitia alias, labore fugit vitae minima in dolore? Doloremque distinctio quidem in quae magnam nisi sequi itaque tempora eaque ab. Laboriosam, voluptatibus modi ratione sint, beatae quas nulla, quasi eveniet at tenetur laborum odio? Earum error, minus iusto ex iste debitis facere maiores eum vero voluptatum laboriosam incidunt amet libero modi tempora reprehenderit, a aliquam mollitia voluptatibus sequi tempore natus maxime similique. Eius accusamus officia voluptatum voluptatibus eos obcaecati quod quae et quia numquam, ab saepe minus. Et porro quam soluta voluptatum. Dolorum fugit vero atque minima sit voluptates. Error repellendus exercitationem beatae qui dolorem minus, repudiandae praesentium voluptates officia explicabo quos ratione deserunt animi at nisi reprehenderit consequatur alias illo distinctio libero. Tempora dolorum corrupti cupiditate ut quisquam consequuntur excepturi consequatur quod sequi quaerat, at velit explicabo deleniti, eveniet assumenda et libero officiis quasi facere quia laudantium odio. Aliquam optio unde adipisci quo aut totam. Delectus commodi soluta voluptate enim magnam, placeat molestias, nobis fugiat tempora rem facere culpa repudiandae eum dicta laboriosam. Temporibus, tempora dolores? Laborum ipsum magnam, sed repudiandae assumenda inventore a, quidem nisi consectetur dignissimos voluptas? Nemo sit rem hic ipsam aliquam suscipit incidunt impedit, quidem quisquam aut! Vel maiores ducimus fugit facere a, doloremque tempore? Minus, corporis vitae. Tempore recusandae error reiciendis veritatis ducimus nulla esse laudantium aliquid earum, unde eligendi, in accusantium aut ullam quis, doloribus excepturi. Accusantium, odit deleniti mollitia expedita eaque facilis, minima inventore recusandae ullam est illo velit adipisci maxime exercitationem consequuntur necessitatibus ex ad error! Iste unde reiciendis tenetur accusamus nemo aperiam, possimus aspernatur porro qui! Consequatur, ea! Cum, fugit. Iure repellendus dolores incidunt in excepturi tempore, possimus reprehenderit nisi fugiat. </p>
+</body>
+
+</html>
+```
+
+
+---
+
+
+#### 형성퀴즈
+
+![](/images/notion/14_레이아웃/17.png)
+
+    아래의 코드를 활용하여 항상 화면 상단에 고정된 스티키 헤더를 제작하시오.
+
+```html
+<!DOCTYPE html>
+<html lang="ko"> 
+<head>
+<meta charset="utf-8">
+<title>fixed menu</title> 
+<style type="text/css">
+    body,header,div,footer,h1,p,ul,li {margin:0; padding:0;}
+    li {list-style-type:none;}
+    .clear:after {content:""; display:block; clear:both;}
+    body {font:14px 'Malgun Gothic','맑은고딕';}
+    a {text-decoration:none; color:#444;}
+    a:hover {text-decoration:underline;}
+
+</style>
+</head> 
+<body>
+    <div id="wrap">
+        <header class="clear">
+            <h1><a href="#">logotype</a></h1>
+            <ul class="gnb clear">
+                <li><a href="#">m1</a></li>
+                <li><a href="#">m2</a></li>
+                <li><a href="#">m3</a></li>
+                <li><a href="#">m4</a></li>
+            </ul>
+        </header>
+        <div id="container" class="clear">
+            <ul class="lnb">
+                <li><a href="#">s1</a></li>
+                <li><a href="#">s2</a></li>
+                <li><a href="#">s3</a></li>
+                <li><a href="#">s4</a></li>
+            </ul>
+            <div class="content_area">
+                <p>내용<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정<br> 헤더를 상단에 고정</p>
+            </div>
+        </div>
+        <footer>
+            <p>copyright</p>
+        </footer>
+    </div>
+</body> 
+</html>
+```
+
+
+---
+
+
+#### 2-7. position으로 자식요소 배치하기
+
+![](/images/notion/14_레이아웃/18.png)
+
+
+<Accordion client:load title="ex2-72-2.html">
+
+
+```css
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      box-sizing: border-box;
+      margin:0;
+      padding:0;
+    }
+    #contents{
+      width:100%;
+      height:500px;
+      background:url(img/bg_fixed.png) no-repeat ;
+      background-size: cover;
+    }
+    h1{
+      color:white;
+      position:absolute;
+      bottom:0;
+      right:0;
+      font-size: 8em;
+    }
+    .inner{
+      max-width:1280px;
+      height:500px;
+      margin:auto;
+      position:relative;
+      background: rgba(255,255,0,.4);
+    }
+  </style>
+</head>
+<body>
+  <div id="contents">
+    <div class="inner">
+      <h1>css3</h1>
+    </div>
+  </div>
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+#### 2-8. position으로 중앙정렬
+
+![](/images/notion/14_레이아웃/19.png)
+
+
+<Accordion client:load title="2-8">
+
+
+```css
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>position 으로 중앙정렬</title>
+  <style>
+    .container{
+      /* 
+        1. 요소의 너비를 준다
+        2. position 을 준다
+        3. left:50% 이동시킨다
+        * 4. 너비의 반 을 margin-left 의 - 속성값으로 준다
+        * 4. transform:translate(-50%,-50%)를  준다
+        * 4. 속성값에 calc를 사용한다
+      */
+      background: red;
+      width: 500px;
+      height:500px;
+      position:relative;
+      left:50%;
+      margin-left:-250px ;      
+    }
+    .box1{
+      position:absolute;
+      background: yellow;
+      top:50%;
+      left:50%;
+      width: 50px;
+      height: 50px;
+      /* calc 
+      css에서 사칙연산(+,-,*,/)가능 			
+      %끼리 연산X
+      연산자 사이 공백 
+      */
+      margin-top: calc(-50px / 2);
+      margin-left: calc(-50px / 2);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="box1">box1</div>
+    <div class="box2">box2</div>
+    <div class="box3">box3</div>
+    <div class="box4">box4</div>
+  </div>
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+---
+
+
+## 03. flex
+
+<Link href="https://drive.google.com/file/d/1aFreuda3PIX6ySM7ZEN6jjAmNaFOs_D6/view?usp=sharing">https://drive.google.com/file/d/1aFreuda3PIX6ySM7ZEN6jjAmNaFOs_D6/view?usp=sharing</Link>
+
+
+<Accordion client:load title="시작파일">
+
+
+
+</Accordion>
+
+
+<Accordion client:load title="01-flex">
+
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/20.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+![](/images/notion/14_레이아웃/21.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="css">
+
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="02-flex-wrap">
+
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/22.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+![](/images/notion/14_레이아웃/23.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="03-justify-content">
+
+
+![](/images/notion/14_레이아웃/24.png)
+
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/25.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+![](/images/notion/14_레이아웃/26.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="css">
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="04-align-items">
+
+
+<Accordion client:load title="실행화면">
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+</Accordion>
+
+
+<Accordion client:load title="css">
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+
+<Accordion client:load title="05-align-self">
+
+item 박스에 선언하는 교차축 배치
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/27.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+![](/images/notion/14_레이아웃/28.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="06-align-content">
+
+컨테이너 박스에 선언하는 교차축  여러줄 배치
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/29.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+<Link href=""></Link>
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="07-flex">
+
+shorthand
+
+<Accordion client:load title="실행화면">
+
+
+![](/images/notion/14_레이아웃/30.png)
+
+
+</Accordion>
+
+
+<Accordion client:load title="html">
+
+
+![](/images/notion/14_레이아웃/31.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+  flex 의 item 박스에는 z-index 가 작동함
+  [https://developer.mozilla.org/ko/docs/Web/CSS/z-index](https://developer.mozilla.org/ko/docs/Web/CSS/z-index)
+
+<Link href="https://codepen.io/nuhends/pen/eYLOVaO?editors=1100">https://codepen.io/nuhends/pen/eYLOVaO?editors=1100</Link>
+
+
+---
+
+
+### 형성퀴즈
+
+![](/images/notion/14_레이아웃/32.png)
+
+
+---
+
+
+### 실전 레이아웃
+
+
+<Accordion client:load title="템플릿.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>템플릿</title>
+  
+  <link rel="shortcut icon" href="./assets/ico/favicon.ico">
+  <link rel="apple-touch-icon" sizes="57x57" href="./assets/ico/apple-icon-57x57.png">
+  <link rel="apple-touch-icon" sizes="60x60" href="./assets/ico/apple-icon-60x60.png">
+  <link rel="apple-touch-icon" sizes="72x72" href="./assets/ico/apple-icon-72x72.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="./assets/ico/apple-icon-76x76.png">
+  <link rel="apple-touch-icon" sizes="114x114" href="./assets/ico/apple-icon-114x114.png">
+  <link rel="apple-touch-icon" sizes="120x120" href="./assets/ico/apple-icon-120x120.png">
+  <link rel="apple-touch-icon" sizes="144x144" href="./assets/ico/apple-icon-144x144.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="./assets/ico/apple-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/ico/apple-icon-180x180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/ico/android-icon-192x192.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/ico/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="./assets/ico/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/ico/favicon-16x16.png">
+  <link rel="manifest" href="./assets/ico/manifest.json">
+  <meta name="msapplication-TileColor" content="#FFFFFF">
+  <meta name="msapplication-TileImage" content="./assets/ico/ms-icon-144x144.png">
+  <meta name="theme-color" content="#FFFFFF">
+  
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="김망고" />
+  <meta property="og:url" content="https://qwerew.cafe24.com/" />
+  <meta property="og:image" content="https://qwerew.cafe24.com/wordpress100/01/img/logo.png" />
+  <meta property="og:site_name" content="김망고" />
+  <meta property="og:description" content="웹과 관련된 정보를 제공합니다." />
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+    @import url('https://meyerweb.com/eric/tools/css/reset/reset200802.css');
+
+    html {
+      font-family: "Noto Sans KR", sans-serif;
+      font-optical-sizing: auto;
+      font-weight: 400;
+      font-style: normal;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+  </div>
+</body>
+
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="시작코드.css">
+
+**color.css**
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+@import url('https://meyerweb.com/eric/tools/css/reset/reset200802.css');
+
+
+:root {
+	--gradient_1: linear-gradient(to bottom, rgba(76, 109, 208, 0.298) 0%, rgba(4, 190, 254, 0.016) 100%);
+	--gradient_2: linear-gradient(to bottom, rgba(4, 190, 254, 0.016) 0%, rgba(76, 109, 208, 0.298) 91.08%);
+	--grayscale_0: rgba(255, 255, 255, 1);
+	--grayscale_100: rgba(250, 248, 248, 1);
+	--grayscale_200: rgba(242, 238, 238, 1);
+	--grayscale_300: rgba(228, 223, 223, 1);
+	--grayscale_400: rgba(209, 203, 203, 1);
+	--grayscale_500: rgba(182, 177, 177, 1);
+	--grayscale_600: rgba(148, 142, 142, 1);
+	--grayscale_700: rgba(104, 100, 100, 1);
+	--grayscale_800: rgba(53, 51, 51, 1);
+	--grayscale_900: rgba(0, 0, 0, 1);
+	--primary_0: rgba(245, 247, 255, 1);
+	--primary_100: rgba(198, 211, 252, 1);
+	--primary_200: rgba(151, 174, 243, 1);
+	--primary_300: rgba(110, 139, 229, 1);
+	--primary_400: rgba(76, 109, 208, 1);
+	--primary_500: rgba(51, 84, 183, 1);
+	--primary_600: rgba(35, 67, 161, 1);
+	--primary_700: rgba(25, 55, 145, 1);
+	--primary_800: rgba(20, 49, 136, 1);
+	--primary_900: rgba(17, 46, 133, 1);
+	--secondary_0: rgba(255, 248, 245, 1);
+	--secondary_100: rgba(253, 245, 241, 1);
+	--secondary_200: rgba(249, 237, 232, 1);
+	--secondary_300: rgba(242, 226, 218, 1);
+	--secondary_400: rgba(233, 209, 198, 1);
+	--secondary_500: rgba(221, 189, 174, 1);
+	--secondary_600: rgba(205, 164, 146, 1);
+	--secondary_700: rgba(184, 138, 116, 1);
+	--secondary_800: rgba(160, 111, 88, 1);
+	--secondary_900: rgba(135, 87, 65, 1);
+	--secondary_900_a20: rgba(135, 87, 65, 0.2);
+}
+
+.container {
+	background: var(--secondary_900_a20);
+}
+.gray000 {
+	background: var(--grayscale_0);
+}
+.gray100,
+#wrap {
+	background: var(--grayscale_100);
+}
+.gray200,
+header {
+	background: var(--grayscale_200);
+}
+.gray300,
+footer {
+	background: var(--grayscale_300);
+}
+.gray400,
+body {
+	background: var(--grayscale_400);
+}
+.gray500,
+nav {
+	background: var(--grayscale_500);
+}
+.gray600,
+main {
+	background: var(--grayscale_600);
+}
+.gray700,
+section {
+	background: var(--grayscale_700);
+}
+.gray800,
+aside {
+	background: var(--grayscale_800);
+}
+.gray900,
+article {
+	background: var(--grayscale_900);
+}
+html {
+	font-family: 'Noto Sans KR', sans-serif;
+	font-optical-sizing: auto;
+	font-weight: 400;
+	font-style: normal;
+}
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="01구조 (float)">
+
+
+![](/images/notion/14_레이아웃/33.png)
+
+
+</Accordion>
+
+
+---
+
+
+## 04. grid
+
+
+> 부모 요소 **Grid Container(그리드 컨테이너) **
+자식 요소들을 **Grid Item(그리드 아이템) **
+
+**그리드 컨테이너 (Grid Container) **`display: grid`
+**그리드 아이템 (Grid** **Item) **Grid 컨테이너의 자식 요소들입니다. 
+**그리드 트랙 (Grid Track) **Grid의 행(Row) 또는 열(Column)
+**그리드 셀 (Grid Cell) **Grid의 한 칸 
+**그리드 라인(Grid Line) **Grid 셀을 구분하는 선
+**그리드 번호(Grid Number) **Grid 라인의 각 번호
+**그리드 갭(Grid Gap) **Grid 셀 사이의 간격
+**그리드 영역(Grid Area) **Grid 라인으로 둘러싸인 사각형 영역으로, 그리드 셀의 집합.
+
+
+<Accordion client:load title="01">
+
+
+![](/images/notion/14_레이아웃/34.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/35.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="02">
+
+
+![](/images/notion/14_레이아웃/36.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/37.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="03">
+
+
+![](/images/notion/14_레이아웃/38.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/39.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="04">
+
+
+![](/images/notion/14_레이아웃/40.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/41.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="05">
+
+
+![](/images/notion/14_레이아웃/42.png)
+
+
+![](/images/notion/14_레이아웃/43.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/44.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+![](/images/notion/14_레이아웃/45.png)
+
+
+<Accordion client:load title="06">
+
+
+![](/images/notion/14_레이아웃/46.png)
+
+
+![](/images/notion/14_레이아웃/47.png)
+
+
+<Accordion client:load title="code">
+
+
+![](/images/notion/14_레이아웃/48.png)
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+---
+
+
+## 06. calc
+
+<Notice type="info">
+💡 calc() 켈크 내부에 입력할 수 있는 표현식은 +, -, *, / 등의 사칙 연산.  
+</Notice>
+
+    - 사칙 연산시 + 또는 - 는  반드시 기호 양쪽으로 공백을 삽입해야 한다.
+    - 표현식에 따르면  5px - 10px = -5px이지만,  너비의 경우 0보다 작은 값을 허용하지 않기 때문에 계산 결과는 0px과 같다.
+    - 계산은 같은 분류(길이면 길이, 각도면 각도)에 있는 값끼리 해야 한다
+    - 예전 버전의 크롬은 같은 요소, 같은 속성에 -webkit-calc()를 두 번 정의하지 못하는 버그 있음
+    - %끼리 연산안됨
+
+```css
+margin-top: calc(-50px / 2);
+```
+
+
+---
+
+
+## 07. [MediaQuery](https://developer.mozilla.org/ko/docs/Web/CSS/Media_Queries/Using_media_queries)
+
+<Link href="https://developer.mozilla.org/ko/docs/Learn/CSS/CSS_layout/Responsive_Design">https://developer.mozilla.org/ko/docs/Learn/CSS/CSS_layout/Responsive_Design</Link>
+
+
+<Notice type="info">
+💡 **미디어 쿼리는 화면 크기에 따른 각각의 속성 값을 지정하여, 여러가지 화면을 구성하는 기술을 말합니다.**
+</Notice>
+
+    `@media only screen and (조건문) \{실행문\}`
+    - @media : 미디어 쿼리가 시작됨을 표시합니다
+    - only : 미디어 쿼리 구문을 해석하라는 명령어입니다.(생략가능)
+    - all : 미디어 쿼리를 해석해야 할 대상을 나타냅니다.(생략가능)
+      - all : 모든 미디어 유형에서 사용할 css를 정의합니다.
+      - print : 인쇄장치에서 사용할 css를 정의 합니다.
+      - screen : 컴퓨터 스크린에서 사용할 css를 정의 합니다.
+    - (조건문) : 해당 크기을 설정할 수 있습니다.
+    - \{실행문\} : 조건에 따른 실행을 설정합니다.
+
+<Notice type="info">
+@media (max-width: 1240px) \{ ... \}
+</Notice>
+
+
+<Notice type="info">
+💡 **미디어쿼리는 두가지 방식으로 적용할수 있습니다.**
+</Notice>
+
+    1. link 태그의 media 속성 설정
+
+```html title=" screen : 미디어 타입이 스크린이고,
+(max-width: 768px) : 화면의 최대 너비가 768px (768px 이하일 때 적용)"
+<link href="./media.css" rel="stylesheet" media="screen and (max-width: 768px)">
+```
+
+    1. CSS 파일 내에 직접 @Media 규칙 설정
+
+```css title="screen : 미디어 타입이 스크린이고,
+(max-width: 768px) : 화면의 최대 너비가 768px (768px 이하일 때 적용)"
+@media screen and (max-width: 768px) {
+	body {
+		background-color: lightgreen;
+	}
+}
+
+```
+
+
+####  mediaQuery [MDN 명세](https://developer.mozilla.org/ko/docs/Web/CSS/@media)
+
+<Accordion client:load title="media.html">
+
+
+```html
+<!DOCTYPE HTML>
+<html>
+<head>
+	<title>해상도 크기에 따라 디자인 다르게 설정하기 </title>
+	<meta charset="UTF-8" />
+	<style type="text/css">
+		body{background: red; color: #fff}
+/* 화면 너비가 0~1280px pc*/
+		
+/* 화면 너비가 0~1024px pc*/
+
+/* 화면 너비가 0~960px 노트북*/
+
+/* 화면 너비가 0~768px 테블릿*/
+
+/* 화면 너비가 0~576px 모바일*/
+	</style>
+</head>
+
+<body>
+	<h1>미디어쿼리</h1>
+	<p>미디어 쿼리는 화면 크기에 따른 각각의 속성 값을 지정하여, 여러가지 화면을 구성하는 기술을 말합니다.</p>
+	<p>@media only screen and (조건문) {실행문}</p>
+	<ul>
+		<li>@media : 미디어 쿼리가 시작됨을 표시합니다</li>
+		<li>only : 미디어 쿼리 구문을 해석하라는 명령어입니다.(생략가능)</li>
+		<li>all : 미디어 쿼리를 해석해야 할 대상을 나타냅니다.(생략가능)
+			<ul>
+				<li>all : 모든 미디어 유형에서 사용할 css를 정의합니다.</li>
+				<li>print : 인쇄장치에서 사용할 css를 정의 합니다.</li>
+				<li>screen : 컴퓨터 스크린에서 사용할 css를 정의 합니다.</li>
+			</ul>
+		</li>
+		<li>(조건문) : 해당 크기을 설정할 수 있습니다.</li>
+		<li>{실행문} : 조건에 따른 실행을 설정합니다.</li>
+	</ul>
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="containerquery">
+
+
+<Link href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Container_Queries">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Container_Queries</Link>
+
+
+</Accordion>
+
+
+---
+
+
+## 08. responsive
+  - 브라우저 반응형툴바 색상의미
+
+![](/images/notion/14_레이아웃/49.png)
+
+  Adaptive VS Responsive
+  Adaptive:적응형
+    화면의 크기 별로 페이지를 제작
+  Responsive: 반응형 
+    화면의 크기에 따라 구성요소가 반응하는(바뀌는) 디자인
+
+<Notice type="info">
+👁️‍🗨️ 가변크기공식
+</Notice>
+
+
+#### **자식/부모*100**
+
+
+  🔗[뷰포트정리](https://nuli.navercorp.com/community/article/1132729)
+  
+
+#### 모스트리플루이드
+
+<Accordion client:load title="01.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	
+	<title>Mostly Fluid</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+
+		body,
+		h1,
+		h2,
+		h3,
+		h4 {
+			font-family: verdana, sans-serif;
+			font-size: 12px;
+		}
+
+		#header {
+			background-color: red;
+			line-height: 40px;
+		}
+
+		/* 1. wrap 의 너비가 960으로 지정되어 화면의 폭이 960 이하일때 가로스크롤 생김 
+	  방지하려면 너비를 960이하일때 퍼센트로 지정  */
+		#wrap {
+			width: 960px;
+			margin: 0 auto;
+		}
+
+		#container:after {
+			content: '';
+			display: block;
+			clear: both;
+		}
+
+		#content {
+			float: left;
+			width: 600px;
+			background-color: lime;
+		}
+
+		#aside {
+			float: right;
+			width: 340px;
+			background-color: green;
+		}
+
+		#footer {
+			margin-top: 30px;
+			background-color: silver;
+			line-height: 30px;
+		}
+
+
+		/* 2. 960이하의 미디어 쿼리 작성->최대너비 960이니까 960이하 */
+		@media screen and (max-width:960px) {
+
+			/* 3. wrap 너비를 100으로 하니까 자식의 박스의 총 너비보다 좁아서 자식이 떨어진다 */
+			#wrap {
+				width: 100%;
+			}
+
+			/* 4.  960이 100%일때 content 너비 600을 계산 (600/960)*100 (부분/전체)*100 */
+			#content {
+				width: 62.5%;
+			}
+
+			/* 5. aside 도 계산한다 */
+			#aside {
+				width: 35%;
+			}
+		}
+
+		/* 6. 480이하일때 전부 밑으로  */
+		@media screen and (max-width:480px) {
+			#wrap {
+				width: 100%;
+			}
+
+			#content {
+				width: 100%;
+				float: none;
+			}
+
+			#aside {
+				width: 100%;
+				float: none;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<div id="wrap">
+		<header id="header">
+			<h1>Layout example</h1>
+		</header>
+
+		<div id="container">
+			<section id="content">
+				<h2>Content area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+			</section>
+
+			<aside id="aside">
+				<h2>Aside area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, sapiente modi magni nemo corrupti voluptatem nostrum facilis cumque fugiat rerum ullam eius quis voluptatibus dolores distinctio. Quibusdam blanditiis maxime voluptatibus.</p>
+			</aside>
+		</div>
+
+		<footer id="footer">
+			<p>Copyright &copy; 2014</p>
+		</footer>
+	</div>
+
+</body>
+
+</html>
+```
+
+
+</Accordion>
+
+
+<Accordion client:load title="문제1">
+
+
+<Notice type="info">
+💡 아래는 01.html 의 분기별 #wrap\{width:100%\} 을 삭제한 것이다
+미디어쿼리문을 수정하지 말고 #wrap 의 css 속성을 수정하여 화면의 너비가 960이하일때 가로 스크롤이 생기지 않게 하시오.
+</Notice>
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	
+	<title>Mostly Fluid</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+
+		body,
+		h1,
+		h2,
+		h3,
+		h4 {
+			font-family: verdana, sans-serif;
+			font-size: 12px;
+		}
+
+		#header {
+			background-color: red;
+			line-height: 40px;
+		}
+
+		#wrap {
+			width: 960px;
+			margin: 0 auto;
+		}
+
+		#container:after {
+			content: '';
+			display: block;
+			clear: both;
+		}
+
+		#content {
+			float: left;
+			width: 600px;
+			background-color: lime;
+		}
+
+		#aside {
+			float: right;
+			width: 340px;
+			background-color: green;
+		}
+
+		#footer {
+			margin-top: 30px;
+			background-color: silver;
+			line-height: 30px;
+		}
+
+
+		@media screen and (max-width:960px) {
+
+			#content {
+				width: 62.5%;
+			}
+			#aside {
+				width: 35%;
+			}
+		}
+
+		@media screen and (max-width:480px) {
+
+			#content {
+				width: 100%;
+				float: none;
+			}
+
+			#aside {
+				width: 100%;
+				float: none;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<div id="wrap">
+		<header id="header">
+			<h1>Layout example</h1>
+		</header>
+
+		<div id="container">
+			<section id="content">
+				<h2>Content area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+			</section>
+
+			<aside id="aside">
+				<h2>Aside area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, sapiente modi magni nemo corrupti voluptatem nostrum facilis cumque fugiat rerum ullam eius quis voluptatibus dolores distinctio. Quibusdam blanditiis maxime voluptatibus.</p>
+			</aside>
+		</div>
+
+		<footer id="footer">
+			<p>Copyright &copy; 2014</p>
+		</footer>
+	</div>
+
+</body>
+
+</html>
+```
+
+
+<Accordion client:load title="답">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+	<meta charset="utf-8">
+	
+	<title>Mostly Fluid</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+		}
+
+		body,
+		h1,
+		h2,
+		h3,
+		h4 {
+			font-family: verdana, sans-serif;
+			font-size: 12px;
+		}
+
+		#header {
+			background-color: red;
+			line-height: 40px;
+		}
+
+		#wrap {
+			width: 960px;
+**			max-width: 960px;**
+			margin: 0 auto;
+		}
+
+		#container:after {
+			content: '';
+			display: block;
+			clear: both;
+		}
+
+		#content {
+			float: left;
+			width: 600px;
+			background-color: lime;
+		}
+
+		#aside {
+			float: right;
+			width: 340px;
+			background-color: green;
+		}
+
+		#footer {
+			margin-top: 30px;
+			background-color: silver;
+			line-height: 30px;
+		}
+
+
+		@media screen and (max-width:960px) {
+
+			#content {
+				width: 62.5%;
+			}
+			#aside {
+				width: 35%;
+			}
+		}
+
+		@media screen and (max-width:480px) {
+
+			#content {
+				width: 100%;
+				float: none;
+			}
+
+			#aside {
+				width: 100%;
+				float: none;
+			}
+		}
+	</style>
+</head>
+
+<body>
+
+	<div id="wrap">
+		<header id="header">
+			<h1>Layout example</h1>
+		</header>
+
+		<div id="container">
+			<section id="content">
+				<h2>Content area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+			</section>
+
+			<aside id="aside">
+				<h2>Aside area</h2>
+				<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Voluptatum, sapiente modi magni nemo corrupti voluptatem nostrum facilis cumque fugiat rerum ullam eius quis voluptatibus dolores distinctio. Quibusdam blanditiis maxime voluptatibus.</p>
+			</aside>
+		</div>
+
+		<footer id="footer">
+			<p>Copyright &copy; 2014</p>
+		</footer>
+	</div>
+
+</body>
+
+</html>
+```
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+<Accordion client:load title="문제2">
+
+
+<Notice type="info">
+💡 **지시문**
+</Notice>
+
+  768px 이하의 디바이스에서는 aside와 article의 너비를 비율대로 줄어들도록 하고,
+480px 이하의 디바이스에서는 aside와 article이 너비를 다 쓰도록 하시오.
+  **기본형**
+
+![](/images/notion/14_레이아웃/50.png)
+
+  **768이하**
+
+![](/images/notion/14_레이아웃/51.png)
+
+  **480이하**
+
+![](/images/notion/14_레이아웃/52.png)
+
+
+```html
+<div id="wrapper">
+			<header>
+				<h1>header</h1>
+			</header>
+			<section>
+				<h1>section</h1>
+				<aside>
+					<h1>snb</h1>
+				</aside>
+				<article>
+					<h1>article</h1>
+				</article>
+			</section>
+			<footer>
+				<h1>footer</h1>
+			</footer>
+		</div>
+```
+
+
+<Accordion client:load title="답">
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+		<title>Document</title>
+		<style>
+			#wrapper {
+				background: silver;
+				width: 960px;
+				margin: auto;
+			}
+
+			section:after {
+				content: "";
+				display: block;
+				clear: both;
+			}
+
+			aside {
+				width: 350px;
+				background: green;
+				height: 200px;
+				float: left;
+				margin-bottom: 20px;
+			}
+
+			article {
+				width: 550px;
+				background: green;
+				height: 200px;
+				float: right;
+			}
+
+			@media screen and (min-width: 481px) and (max-width: 768px) {
+				#wrapper {
+					width: 100%;
+				}
+				aside {
+					width: 36.49%;
+				}
+				article {
+					width: 53%;
+				}
+			}
+			@media screen and (max-width: 480px) {
+				#wrapper {
+					width: 100%;
+				}
+				aside {
+					width: 100%;
+					float: none;
+				}
+				article {
+					width: 100%;
+					float: none;
+				}
+			}
+		</style>
+	</head>
+
+	<body>
+		
+		<div id="wrapper">
+			<header>
+				<h1>header</h1>
+			</header>
+			<section>
+				<h1>section</h1>
+				<aside>
+					<h1>snb</h1>
+				</aside>
+				<article>
+					<h1>article</h1>
+				</article>
+			</section>
+			<footer>
+				<h1>footer</h1>
+			</footer>
+		</div>
+	</body>
+</html>
+```
+
+
+</Accordion>
+
+
+</Accordion>
+
+
+#### 컬럼드롭
+
+<Accordion client:load title="02.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"> 
+<title>Responsible Layout example</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+	*{margin: 0; padding: 0;}
+	body,h1,h2,h3,h4{font-family: verdana,sans-serif; font-size: 12px;}
+	li{list-style: none;}
+	#header{background-color: red; line-height: 40px;}
+	#wrap{width: 960px; margin: 0 auto;}
+	#container:after{content: ''; display: block; clear: both;}
+	#aside{float: left; width: 200px; background-color: green;}
+	#content{float: left; width: 600px; background-color: lime;}
+	#quick{float:right; width: 160px; background-color: orange;}
+	.nav a{display: block; background: yellow; border: 3px solid brown; padding: 10px;}
+	#footer{margin-top: 30px; background-color: silver; line-height: 30px;}
+/* 1. 960 이하에서 */
+	@media screen and (min-width: 481px) and (max-width: 960px) {
+		#wrap{
+			width: 100%;
+		}
+		#content{
+			float: right;
+			width: 63%;
+		}
+		#aside{
+			width: 35%;
+		}
+		#quick{
+			float: none;
+			clear: both;
+			width: 100%;
+		}
+		.nav li{
+			float: left;
+			width: 25%;
+		}
+	}
+/* 2. 480이하에서 */
+	@media screen and (max-width: 480px) {
+		#wrap{
+			width: 100%;
+		}
+		#content{
+			float: none;
+			width: 100%;
+		}
+		#aside{
+			float: none;
+			width: 100%;
+		}
+		#quick{
+			float: none;
+			width: 100%;
+		}
+		
+		.nav li{
+			float: left;
+			width: 25%;
+		}
+	}	
+</style>
+</head>
+
+<body>
+
+<div id="wrap">
+	<header id="header">
+		<h1>Layout example</h1>
+	</header>
+
+	<div id="container">
+		<aside id="aside">
+			<h1>Aside area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, rerum culpa labore repudiandae deserunt nisi quasi ratione asperiores corporis itaque.</p>
+		</aside>	
+
+		<section id="content">
+			<h1>Content area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+		</section>
+
+		<aside id="quick">
+			<h1>Quick Navigation</h1>
+			<ul class="nav">
+				<li><a href="#">About</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">Portfolio</a></li>
+				<li><a href="#">Contact us</a></li>
+			</ul>
+		</aside>	
+	</div>
+
+	<footer id="footer">
+		<p>Copyright &copy; 2014</p>
+	</footer>	
+</div>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+#### 레이아웃쉬프터
+
+<Accordion client:load title="03.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"> 
+<title>Responsible Layout example</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+	*{margin: 0; padding: 0;}
+	body,h1,h2,h3,h4{font-family: verdana,sans-serif; font-size: 12px;}
+	li{list-style: none;}
+	#header{background-color: red; line-height: 40px;}
+	#wrap{width: 960px; margin: 0 auto;}
+	#container:after{content: ''; display: block; clear: both;}
+	.nav{float: left; width: 200px;}
+	.nav a{display: block; background: yellow; border: 3px solid brown; padding: 10px;}
+	#aside{margin-left: 220px; background-color: green;}
+	#content{margin-left: 220px; background-color: lime;}
+	#footer{margin-top: 30px; background-color: silver; line-height: 30px;}
+
+	@media screen and (min-width: 481px) and (max-width: 960px) {
+		#wrap{
+			width: 100%;
+		}
+		.nav{
+			float: none;
+			width: 100%;
+		}
+		.nav>ul:after{
+			content: ''; display: block; clear: both;	
+		}
+		.nav li{
+			float: left;
+			width: 25%;
+		}
+		#content{
+			float: right;
+			width: 68%;
+			margin-left: 0;
+		}
+		#aside{
+			float: left;
+			width: 30%;
+			margin-left: 0;
+		}
+	}
+	@media screen and (max-width: 480px) {
+		#wrap{
+			width: 100%;
+		}
+		.nav{
+			float: none;
+			width: 100%;
+		}
+		.nav>ul:after{
+			content: ''; display: block; clear: both;	
+		}
+
+		.nav li{
+			float: left;
+			width: 25%;
+		}
+		#content{
+			width: 100%;
+			margin-left: 0;
+		}
+		#aside{
+			width: 100%;
+			margin-left: 0;
+		}
+	}	
+</style>
+</head>
+
+<body>
+
+<div id="wrap">
+	<header id="header">
+		<h1>Layout example</h1>
+	</header>
+
+	<div id="container">
+		
+		<nav class="nav">
+			<ul>
+				<li><a href="#">About</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">Portfolio</a></li>
+				<li><a href="#">Contact us</a></li>
+			</ul>
+		</nav>		
+
+		<section id="content">
+			<h1>Content area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+		</section>
+
+		<aside id="aside">
+			<h1>Aside area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, rerum culpa labore repudiandae deserunt nisi quasi ratione asperiores corporis itaque.</p>
+		</aside>	
+	</div>
+
+	<footer id="footer">
+		<p>Copyright &copy; 2014</p>
+	</footer>	
+</div>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+#### 티니트윅
+
+<Accordion client:load title="04.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"> 
+<title>Tiny Tweaks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+	*{margin: 0; padding: 0;}
+	body,h1,h2,h3,h4{font-family: verdana,sans-serif; font-size: 12px;}
+	#header{background-color: red; line-height: 40px;}
+	#wrap{width: 960px; margin: 0 auto;}
+	#content{background-color: lime;}
+	#footer{margin-top: 30px; background-color: silver; line-height: 30px;}
+	
+	@media screen and (max-width: 960px) {
+		#wrap{
+			width: 100%;
+		}
+	}
+	
+	/* 미디어쿼리 없이 960이상 일때 960  960이하일때 100% 너비 */
+	#wrap{max-width: 960px; width:100%; margin: 0 auto;}
+	/* 
+	브라우저의 크기가 960으로 줄어들면 너비를 90% 사용
+	#wrap{max-width: 960px; width:90%; margin: 0 auto;}
+	 */
+</style>
+</head>
+
+<body>
+
+<div id="wrap">
+	<header id="header">
+		<h1>Layout example</h1>
+	</header>
+
+	<div id="container">
+		<section id="content">
+			<h1>Content area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+		</section>	
+	</div>
+
+	<footer id="footer">
+		<p>Copyright &copy; 2014</p>
+	</footer>	
+</div>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+
+#### 오프캔버스
+
+<Accordion client:load title="05.html">
+
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"> 
+<title>off_canvas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+	*{margin: 0; padding: 0;}
+	body,h1,h2,h3,h4{font-family: verdana,sans-serif; font-size: 12px;}
+	li{list-style: none;}
+	#header{background-color: red; line-height: 40px;}
+	#wrap{width: 960px; margin: 0 auto;}
+	#container:after{content: ''; display: block; clear: both;}
+	.nav{float: left; width: 180px;}
+	.nav a{display: block; background: yellow; border: 3px solid brown; padding: 10px;}
+	#content{margin-left: 200px; margin-right: 200px; background-color: lime;}
+	#aside{float: right; width: 180px; background-color: green;}
+	#footer{margin-top: 30px; background-color: silver; line-height: 30px;}
+
+	@media screen and (min-width: 481px) and (max-width: 960px) {
+		#wrap{
+			width: 100%;
+		}
+		.nav{
+			width: 30%;
+		}
+		#content{
+			float: right;
+			width: 68%;
+			margin-left: 0;
+			margin-right: 0;
+		}
+		#aside{
+			display: none;
+		}
+	}
+	@media screen and (max-width: 480px) {
+		#wrap{
+			width: 100%;
+		}
+		.nav{
+			display: none;
+		}
+		#content{
+			float: none;
+			width: 100%;
+			margin-left: 0;
+			margin-right: 0;
+		}
+		#aside{
+			display: none;
+		}
+	}		
+</style>
+</head>
+
+<body>
+
+<div id="wrap">
+	<header id="header">
+		<h1>Layout example</h1>
+	</header>
+
+	<div id="container">
+		<nav class="nav">
+			<ul>
+				<li><a href="#">About</a></li>
+				<li><a href="#">Services</a></li>
+				<li><a href="#">Portfolio</a></li>
+				<li><a href="#">Contact us</a></li>
+			</ul>
+		</nav>		
+
+		<aside id="aside">
+			<h1>Aside area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quisquam, rerum culpa labore repudiandae deserunt nisi quasi ratione asperiores corporis itaque.</p>
+		</aside>
+		
+		<section id="content">
+			<h1>Content area</h1>
+			<p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quo, dolores, iste, expedita necessitatibus dolor quos facere beatae voluptas deserunt eum commodi quisquam aperiam itaque quae labore error suscipit consequuntur magni incidunt accusantium rerum nisi explicabo illum! Eveniet, dignissimos, atque, vel voluptas voluptatem minima ipsum tenetur laboriosam quas recusandae animi illum iure cumque deleniti optio quod veniam excepturi architecto doloremque dolorum pariatur aspernatur rerum quia? Delectus, nesciunt quis vero ab modi necessitatibus atque sint nobis! Neque, temporibus, quibusdam maxime consequuntur animi alias rerum doloremque porro id provident itaque eius vel fuga repellendus odit sit veniam atque vero inventore ex? Est, quis.</p>
+		</section>
+	</div>
+
+	<footer id="footer">
+		<p>Copyright &copy; 2014</p>
+	</footer>	
+</div>
+
+</body>
+</html>
+```
+
+
+</Accordion>
+
+  
+
+## 09.responsive_layout
+
+#### flex를 활용한 반응형 예제
+  시작파일
+
+  
+
+<Link href="https://codepen.io/qwerewqwerew/pen/VwdoydG">https://codepen.io/qwerewqwerew/pen/VwdoydG</Link>
+
+  
+
+<Link href="https://codepen.io/qwerewqwerew/pen/YzvmYbB">https://codepen.io/qwerewqwerew/pen/YzvmYbB</Link>
+
+  
+  
+
+## 10.조건부주석
+
+```javascript
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    
+    
+    
+    
+    
+    
+     <html class="no-js" lang="ko">
+    
+
+
+<body>
+
+</body>
+
+</html>
+```
+
+
+## 11. 가변미디어
+
+
+```text
+<!DOCTYPE html>
+<html lang="ko">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no" />
+		<title>레이아웃을 꽉채우는 가변이미지</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+			}
+			/*    
+        video, iframe{
+        width:100%;
+        max-width:100%;
+        }
+        */
+
+			#wrap {
+				position: relative;
+				padding-bottom: 56.25%;
+				/* 9 / 16 */
+				/* 상/하 퍼센트 패딩 값은 요소의 부모 가로 너비를 기준으로 한다. 
+						높이가 아니라 너비가 기준임 */
+				/* 상하 % 패딩값은 부모요소의 가로너비 기준,  
+					웹페이지는 세로는 무한이므로 고려X. */
+				height: 0;
+				overflow: hidden;
+			}
+
+			video,
+			iframe {
+				position: absolute;
+				top: 0;
+				left: 0;
+				height: 100%;
+			}
+		</style>
+	</head>
+	<body>
+		<div id="wrap">
+			<video src="video.mp4" controls></video>
+			
+		</div>
+	</body>
+</html>
+```
+
+

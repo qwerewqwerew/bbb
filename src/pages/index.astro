@@ -1,0 +1,48 @@
+---
+import Base from "@/layouts/Base.astro";
+
+const categories = [
+  { name: "AI", slug: "ai", description: "생성형 AI, Claude, Gemini" },
+  { name: "HTML", slug: "webpub/html", description: "마크업 및 구조" },
+  { name: "CSS", slug: "webpub/css", description: "스타일링 및 레이아웃" },
+  { name: "UI", slug: "webpub/ui", description: "UI 컴포넌트 및 인터랙션" },
+  { name: "JavaScript", slug: "js", description: "자바스크립트 및 DOM" },
+  { name: "React", slug: "js/react", description: "리액트 라이브러리" },
+  { name: "Python", slug: "backend/python", description: "파이썬 프로그래밍" },
+  { name: "Database", slug: "backend/database", description: "데이터베이스" },
+  { name: "Design", slug: "design", description: "블렌더 3D 디자인" },
+  { name: "ETC", slug: "etc", description: "즐겨찾기 및 기타" },
+];
+---
+
+<Base>
+  <section class="section py-16">
+    <div class="container">
+      <div class="row justify-center mb-12">
+        <div class="lg:col-8 text-center">
+          <h1 class="mb-4 text-h2">카테고리</h1>
+          <p class="text-lg text-gray-600">학습하고 싶은 주제를 선택하세요</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="mb-6 md:col-6 lg:col-4">
+          <a href="https://volume1.notion.site/b" target="_blank" rel="noopener noreferrer" class="group block rounded-lg border border-gray-200 p-6 transition-all hover:border-primary hover:shadow-lg">
+            <h2 class="mb-2 text-xl font-bold text-gray-900 group-hover:text-primary">🐕‍🦺Notion</h2>
+            <p class="text-gray-600">노션 페이지 바로가기</p>
+          </a>
+        </div>
+        {
+          categories.map((category) => (
+            <div class="mb-6 md:col-6 lg:col-4">
+              <a href={`/posts/${category.slug}`} class="group block rounded-lg border border-gray-200 p-6 transition-all hover:border-primary hover:shadow-lg">
+                <h2 class="mb-2 text-xl font-bold text-gray-900 group-hover:text-primary">{category.name}</h2>
+                <p class="text-gray-600">{category.description}</p>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

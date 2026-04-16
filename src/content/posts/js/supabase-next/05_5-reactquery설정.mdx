@@ -1,0 +1,489 @@
+---
+title: "05_5-reactquery설정"
+draft: false
+---
+
+
+
+
+## 1-TanStackQuery설치
+
+### 1-1-패키지설치
+1. [https://tanstack.com/query/latest/docs/framework/react/installation](https://tanstack.com/query/latest/docs/framework/react/installation) 이동
+1. 설치 `npm i @tanstack/react-query`
+
+![](/images/notion/05_5-reactquery설정/01.png)
+
+
+### 1-2-파일생성
+1. next-with-supabase\components\query-provider.tsx 파일생성
+
+![](/images/notion/05_5-reactquery설정/02.png)
+
+1. QueryPrivider 컴포넌트 작성
+
+```javascript
+'use client';
+import {QueryClient,QueryClientProvider} from '@tanstack/react-query';
+import React, {ReactNode, useState} from 'react';
+
+const QueryProvider = ({children}: {children: ReactNode}) => {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {queries: {staleTime: Infinity}},
+      })
+  );
+  return <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>;
+};
+export default QueryProvider;
+
+```
+
+
+### 1-3-devtool 설치
+1. [https://tanstack.com/query/latest/docs/framework/react/devtools#devtools](https://tanstack.com/query/latest/docs/framework/react/devtools#devtools)
+1. `npm i @tanstack/react-query-devtools`
+1. 문서대로 따라한다. [https://tanstack.com/query/latest/docs/framework/react/devtools#floating-mode](https://tanstack.com/query/latest/docs/framework/react/devtools#floating-mode)
+
+```javascript
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools’
+```
+
+
+```javascript
+    <QueryClientProvider client={queryClient}>
+      {children}
+**      <ReactQueryDevtools initialIsOpen={false} />**
+    </QueryClientProvider>
+```
+
+
+### 1-4-Provider컴포넌트 적용
+
+#### 1-4-1-Layout.tsx
+1. next-with-supabase\app\layout.tsx
+1. ThemeProvider를 QueryPrivider 컴포넌트로 래핑한다
+
+![](/images/notion/05_5-reactquery설정/03.png)
+
+1. 개발서버실행
+
+![](/images/notion/05_5-reactquery설정/04.png)
+
+
+
+## 2-사용자정보
+
+### 2-1-Layout.tsx
+1. next-with-supabase\app\layout.tsx
+1. children을 main으로 래핑한다
+
+![](/images/notion/05_5-reactquery설정/05.png)
+
+
+### 2-2-Navbar.tsx
+1. next-with-supabase\components\Navbar.tsx 생성
+
+```javascript
+import React from 'react';
+
+const Navbar = () => {
+  return (
+    <>
+      <div>Navbar</div>
+    </>
+  );
+};
+export default Navbar;
+
+```
+
+1. next-with-supabase\app\layout.tsx
+
+![children 전에 적용한다](/images/notion/05_5-reactquery설정/06.png)
+
+1. 확인
+
+![](/images/notion/05_5-reactquery설정/07.png)
+
+1. Navbar 이어서 코딩
+
+```javascript
+const Navbar = () => {
+//.flex.justify-between.items-center>h1.text-xl.font-bold
+  return (
+	  <div className="flex justify-between items-center">
+      <h1 className="text-xl font-bold">Logo</h1>
+      
+    </div>
+  )
+};
+export default Navbar;
+
+```
+
+1. Profile 컴포넌트 추가후 생성
+
+![](/images/notion/05_5-reactquery설정/08.png)
+
+
+![](/images/notion/05_5-reactquery설정/09.png)
+
+  파일생성후 import 의 확장자 삭제
+
+![](/images/notion/05_5-reactquery설정/10.png)
+
+
+### 2-3-Profile.tsx
+1. next-with-supabase\components\Profile.tsx
+
+```javascript
+import React from 'react';
+import {Button} from './ui/button';
+import Link from 'next/link';
+
+const Profile = () => {
+  return (
+    <div>
+      <Link href="/auth">
+        <Button variant="outline">SignIn</Button>
+      </Link>
+    </div>
+  );
+};
+export default Profile;
+
+```
+
+
+### 2-4-Navbar.tsx
+1. next-with-supabase\components\Navbar.tsx
+
+```javascript
+**import Link from 'next/link';**
+import Profile from './Profile';
+
+const Navbar = () => {
+  return (
+    <div className="flex justify-between items-center">
+**      <Link href="/">**
+        <h1 className="text-xl font-bold">Logo</h1>
+**      </Link>**
+      <Profile />
+    </div>
+  );
+};
+export default Navbar;
+
+```
+
+1. 확인
+
+<Video width="100%" src="/images/notion/05_5-reactquery설정/11.mp4" />
+
+
+### 2-5-사용자프로필
+
+#### 2-5-1-useUser.tsx
+
+<Notice type="info">
+💡 리액트 쿼리를 사용하여 사용자 정보를 가져온다
+</Notice>
+
+1. next-with-supabase\app\hook\useUser.tsx
+  1. 표시된 파일을 생성한다
+
+![](/images/notion/05_5-reactquery설정/12.png)
+
+1. 코드작성
+
+```javascript
+'use client';
+import {useQuery} from '@tanstack/react-query';
+import {createClient} from '@/lib/supabase/client';
+
+export default function useUser() {
+  return useQuery({
+    queryKey: ['user'],
+    queryFn: async () => {
+      const supabase = createClient();
+      const {data} = await supabase.auth.getSession();
+      if (data.session?.user) {
+        const {data: user} = await supabase.from('profiles').select('*').eq('id', data.session.user.id);
+        return user;
+      }
+    },
+  });
+}
+
+```
+
+
+#### 2-5-2-수파베이스 타입 설치
+
+> 수파베이스의 데이터베이스에서 사용중인 데이터들의 타입을 일일히 작성하기란 너무나도 까마득한 일이다. 수파베이스의 타입 생성기를 사용하면 자동으로 생성 된다.
+
+1. [https://supabase.com/docs/guides/api/rest/generating-types](https://supabase.com/docs/guides/api/rest/generating-types)
+참조문서를 보면서 진행한다
+
+![](/images/notion/05_5-reactquery설정/13.png)
+
+1. 웹브라우저를 열고 수파베이스에 로그인한다.
+1. `npx supabase login` 실행
+  1. Ok to proceed 가 나오면 y 입력후 엔터
+
+![](/images/notion/05_5-reactquery설정/14.png)
+
+  1. 자동 로그인하려면 엔터 친다
+1. 웹브라우저가 열리고 인증키가 보이면 복사한다
+
+![](/images/notion/05_5-reactquery설정/15.png)
+
+1. 터미널에 붙여넣고 엔터키 입력
+
+![](/images/notion/05_5-reactquery설정/16.png)
+
+1. 성공
+
+![](/images/notion/05_5-reactquery설정/17.png)
+
+1. 아래명령실행
+
+```javascript
+npx supabase init
+```
+
+
+![](/images/notion/05_5-reactquery설정/18.png)
+
+1. $PROJECT_REF 에 본인의 ProjectID를 확인하여 변경한다
+
+```javascript
+npx supabase gen types typescript --project-id "$PROJECT_REF" --schema public > database.types.ts
+```
+
+
+![](/images/notion/05_5-reactquery설정/19.png)
+
+
+![](/images/notion/05_5-reactquery설정/20.png)
+
+
+<Grid cols={2}>
+<div>
+
+
+![](/images/notion/05_5-reactquery설정/21.png)
+
+
+</div>
+<div>
+
+루트에 이미지와 같은 파일이 생성되었다.
+
+
+<Notice type="info">
+💡 **만약 수파베이스 데이터베이스의 스키마나 테이블 등의 변경이 있을 경우 기존의 파일을 삭제한 후 8번을 다시 한다.**
+</Notice>
+
+
+
+</div>
+</Grid>
+
+1. 타입지정
+  1. lib\supabase\server.ts
+  1. lib\supabase\client.ts
+  두 파일에 타입을 연결해보자. 아래 영상을 참조.
+
+<Video width="100%" src="/images/notion/05_5-reactquery설정/22.mp4" />
+
+  루트 경로에 저장된 database.type 의 타입을 참조하고 있다.
+11. 조회 결과 필터링
+  1. app\hook\useUser.tsx 
+데이터베이스를 조회하는 메서드 위에 마우스를 호버하면 타입추론이 되는것을 볼수있다.
+
+![](/images/notion/05_5-reactquery설정/23.png)
+
+  1. 아래의 코드는 supabase의 특정 id 를 가진 데이터를  profiles 테이블에서 모두 조회하는 sql 쿼리이다.
+
+```javascript
+supabase.from('profiles').select('*').eq('id', data.session.user.id)     
+```
+
+  1. 동일한 아이디를 가진 사용자는 유일하므로 하나만 조회 하도록 한다.
+
+```javascript
+...
+if (data.session?.user) {
+	const {data: user} = await supabase.from('profiles').select('*').eq('id', data.session.user.id)**.single();**
+	return user;
+}
+...
+```
+
+
+#### 2-5-3-조회결과가 없을경우
+
+> 조회결과가 없을 경우에 대해 작성한다.
+
+1. app\hook\useUser.tsx
+
+```javascript
+'use client';
+import {useQuery} from '@tanstack/react-query';
+import {createClient} from '@/lib/supabase/client';
+
+**const initUser = {
+  created_at: '',
+  display_name: '',
+  email: '',
+  id: '',
+  image_url: '',
+};
+
+**...**
+**        return user;
+      } //end of if**
+    return initUser; 
+**    },
+  });
+}**
+**
+```
+
+
+### 2-5-4-Profile.tsx
+1. useUser 훅 임포트
+
+```javascript
+**'use client';**
+import React from 'react';
+import {Button} from './ui/button';
+import Link from 'next/link';
+**import useUser from '@/app/hook/useUser';**
+
+const Profile = () => {
+**  const {isFetching, data} = useUser();**
+  return (
+    <div>
+      <Link href="/auth">
+        <Button variant="outline">SignIn</Button>
+      </Link>
+    </div>
+  );
+};
+export default Profile;
+
+```
+
+
+
+## 3-테이블권한설정
+
+> 인증된 사용자는 데이터베이스의 읽기권한을 할당하고 개발화면에서 확인해보자
+
+1. 수파베이스 대시보드
+
+![](/images/notion/05_5-reactquery설정/24.png)
+
+
+![](/images/notion/05_5-reactquery설정/25.png)
+
+1. 데이터 연동 확인
+
+<Video width="100%" src="/images/notion/05_5-reactquery설정/26.mp4" />
+
+
+## 4-Profile.tsx
+
+### 4-1-유저이름표시하기
+
+```javascript
+'use client';
+import React from 'react';
+import {Button} from './ui/button';
+import Link from 'next/link';
+import useUser from '@/app/hook/useUser';
+
+const Profile = () => {
+  const {isFetching, data} = useUser();
+**  if (isFetching) {
+    return <></>;
+  }**
+  return (
+    <div>
+**      {!data?.id ? (**
+        <Link href="/auth">
+          <Button variant="outline">SignIn</Button>
+        </Link>
+    **  ) : (
+        <h1>{data.display_name}</h1>
+      )}**
+    </div>
+  );
+};
+export default Profile;
+
+```
+
+
+![](/images/notion/05_5-reactquery설정/27.png)
+
+
+### 4-2-아바타표시하기
+1. h1을 삭제하고 NextJS의 Image 컴포넌트를 추가한다
+  components\Profile.tsx
+
+```javascript
+...
+import Image from 'next/image';
+...
+{!data?.id ? (
+        <Link href="/auth">
+          <Button variant="outline">SignIn</Button>
+        </Link>
+      ) : (
+**        <Image src={data.image_url || ''} alt={data.display_name || ''} width={50} height={50} className="rounded-full" />**
+      )}
+    </div>
+```
+
+1. 이미지 패스 추가
+  테이블의 image_url의 도메인 부분을 next설정 파일에 작성한다
+  next.config.ts
+
+```javascript
+import type { NextConfig } from 'next';
+
+const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'avatars.githubusercontent.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+      },
+    ],
+  },
+};
+
+export default nextConfig;
+
+```
+
+
+![](/images/notion/05_5-reactquery설정/28.png)
+
+1. 확인
+
+![](/images/notion/05_5-reactquery설정/29.png)
+
+
+
+## 5-완료코드
+

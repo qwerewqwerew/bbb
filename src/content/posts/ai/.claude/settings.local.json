@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//e/Blogs/docs/**)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

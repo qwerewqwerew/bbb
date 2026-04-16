@@ -1,0 +1,77 @@
+---
+title: "04_의존성버전-오류-해결법"
+description: "이슈 트래킹"
+draft: false
+---
+
+아래의 방법 중 선택하여 수행
+
+## 1. 모듈 설치시 버전 마이그레이션 여부 선택
+
+```text
+npm install --force
+npm install --save --legacy-peer-deps
+```
+
+npm 4~6버전 처럼 peerDependencies를 자동으로 설치하지 않도록 설정하는 것(충돌 무시)
+충돌이 일어난 peerDependencies를 강제로 설치하도록 설정하는 것(충돌 우회)
+
+## 2. 모든 의존성 업데이트하기
+
+### 2.1. npm-check-updates 패키지 모듈 사용
+1.  npm-check-updates 패키지 설치
+
+```javascript
+npm install -g npm-check-updates
+```
+
+1. package.json 최신 버전표기로 재작성
+
+```javascript
+ncu -u
+```
+
+1. 패키지 설치
+
+```javascript
+npm install
+
+```
+
+
+
+### 2.2. npm outdated 사용
+1. 패키지 상태 확인
+
+```javascript
+npm outdated
+
+```
+
+
+![](/images/notion/04_의존성버전-오류-해결법/01.png)
+
+1. 패키지 업데이트
+
+```javascript
+npm update
+
+```
+
+
+![](/images/notion/04_의존성버전-오류-해결법/02.png)
+
+1. package.json 버전 수동 업데이트
+
+![구버전→신버전으로 직접 타이핑한다.](/images/notion/04_의존성버전-오류-해결법/03.png)
+
+1. 패키지 설치
+
+```javascript
+npm install
+```
+
+
+![된다된다 보이는가 자량스러운 로컬서버 주소가 😀😀😀😀😀😀😀😀😀😀😍😍😍😍😍😍😍 썩쎄쓰란다!!](/images/notion/04_의존성버전-오류-해결법/04.png)
+
+

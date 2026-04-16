@@ -1,0 +1,224 @@
+---
+title: "12_광고영상만들기"
+draft: false
+---
+
+
+<Accordion client:load title="레퍼런스영상">
+
+
+<Video width="100%" src="/images/notion/12_광고영상만들기/01.mp4" />
+
+
+</Accordion>
+
+
+## 1. 레퍼런스 분석
+  스토리보드양식[https://www.figma.com/design/YQJigEiCcEw66yOJkdhSYB/%EC%98%81%EC%83%81%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C?node-id=6-343&t=5I77S471f6Zr5ODX-1](https://www.figma.com/design/YQJigEiCcEw66yOJkdhSYB/%EC%98%81%EC%83%81%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C?node-id=6-343&t=5I77S471f6Zr5ODX-1)
+  스토리보드작성예시
+  1. 피그잼 [https://www.figma.com/board/B14nO74OjXHJvsLwbtNj3z/%EC%98%81%EC%83%81%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C-%EB%8B%B9%EA%B7%BC-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8?node-id=0-1&t=nhpMt1EjfzuDrNa6-1](https://www.figma.com/board/B14nO74OjXHJvsLwbtNj3z/%EC%98%81%EC%83%81%EC%8A%A4%ED%86%A0%EB%A6%AC%EB%B3%B4%EB%93%9C-%EB%8B%B9%EA%B7%BC-%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8?node-id=0-1&t=nhpMt1EjfzuDrNa6-1)
+  1. 피그마
+
+  
+
+```javascript
+제작과정
+1. 레퍼런스 영상선정
+2. 스토리보드 작성
+3. 프롬프트 정리
+4. 주인공의 얼굴의 변형없이 다양한 장면과 스토리의 이미지를 생성
+5. 나래이션 준비 (https://elevenlabs.io/)
+6. 배경음악 (MusicFXDJ)
+7. 프리미어로 컷편집
+8. 애프터이펙트로 애니메이션 편집
+```
+
+
+## 2.영상 생성
+  [https://gemini.google.com/share/b8c4f54e0473](https://gemini.google.com/share/b8c4f54e0473)
+
+## 3. 보이스 생성
+  [https://elevenlabs.io/](https://elevenlabs.io/)
+
+### ElevenLabs v3 음성 감정 태그
+
+| 분류 | 태그 | 의미 |
+| --- | --- | --- |
+| **감정 상태** | `[excited]` | 흥분한 |
+|  | `[sad]` | 슬픈 |
+|  | `[angry]` | 화난 |
+|  | `[nervous]` | 긴장한 |
+|  | `[frustrated]` | 좌절한 |
+|  | `[sorrowful]` | 비통한 |
+|  | `[calm]` | 차분한 |
+|  | `[tired]` | 피곤한 |
+|  | `[happy]` | 행복한 |
+| **반응** | `[laughs]` | 웃음 |
+|  | `[sigh]` | 한숨 |
+|  | `[gasps]` | 헉 |
+|  | `[gulps]` | 꿀꺽 |
+|  | `[clears throat]` | 헛기침 |
+| **볼륨** | `[whispers]` | 속삭임 |
+|  | `[shouts]` | 외침 |
+|  | `[quietly]` | 조용히 |
+|  | `[loudly]` | 크게 |
+| **톤** | `[cheerfully]` | 쾌활하게 |
+|  | `[flatly]` | 무덤덤하게 |
+|  | `[deadpan]` | 무표정하게 |
+|  | `[playfully]` | 장난스럽게 |
+|  | `[dramatic tone]` | 극적으로 |
+| **페이싱** | `[pause]` | 멈춤 |
+|  | `[hesitates]` | 망설임 |
+|  | `[rushed]` | 서두름 |
+|  | `[drawn out]` | 늘려서 |
+| **액센트** | `[French accent]` | 프랑스 억양 |
+|  | `[pirate voice]` | 해적 목소리 |
+|  | `[curious]`  | 궁금한 톤 |
+|  | `[questioning]` | 질문하는 톤 |
+
+  **사용 예시**
+
+```text
+[excited] 정말 대단해! [laughs]
+[whispers] 조용히... [pause] [shouts] 와!
+
+```
+
+
+```javascript
+[whispering] [quietly] [softly][whispers]삶은당근
+
+[cheerfully][playfully][rushed]당근!
+[cheerfully][playfully][rushed]당근은 요리하기 나름이죠!
+[cheerfully][playfully][rushed]구운 당근!
+[cheerfully][playfully][rushed]볶은 당근!
+[cheerfully][playfully][rushed]절인당근!
+[cheerfully][playfully][rushed]생으로 먹는 당근!
+[cheerfully][questioning][playfully][rushed]그래도 역시 제일은~?
+```
+
+
+## 4. 음악생성
+
+### MusicFX 프롬프트 가이드
+
+| 카테고리 | 요소 | 예시 |
+| --- | --- | --- |
+| **장르** | 음악 스타일 | jazz, rock, hip hop, electronic, classical, funk, pop |
+| **무드/분위기** | 감정/느낌 | upbeat, calming, energetic, relaxing, dramatic, cheerful, melancholic |
+| **악기** | 사용 악기 | guitar, piano, drums, saxophone, synth, violin, bass |
+| **템포** | 속도 | fast, slow, moderate, driving beat |
+| **특징** | 구체적 설명 | guitar-heavy, drum-heavy, synth-heavy, acoustic |
+| **용도/시나리오** | 사용 상황 | studying, working out, meditation, party, background music |
+| **추가 요소** | 부가 설명 | with ocean waves, beachy vibe, sunset atmosphere |
+
+  **효과적인 프롬프트 구조**
+
+```text
+[무드] + [장르] + [악기] + [특징]
+
+```
+
+  **프롬프트 예시**
+
+| 프롬프트 | 설명 |
+| --- | --- |
+| `Upbeat electronic dance music with a driving beat` | 신나는 EDM |
+| `Serene piano melody with birds chirping in the background` | 평화로운 피아노 |
+| `Energetic rock ballad with powerful guitars` | 강렬한 록 발라드 |
+| `Aggressive hip hop beats` | 강한 힙합 비트 |
+| `Chill sunset vibe with ocean waves and mellow synth` | 여유로운 신스 음악 |
+| `Meditative song, calming and soothing, with flutes and guitars` | 명상 음악 |
+| `Smooth jazz vibes with saxophone` | 부드러운 재즈 |
+
+  **팁**
+  - 구체적일수록 좋음
+  - 3-5개 요소 조합 권장
+  - 보컬은 생성 불가 (인스트루멘탈만)
+  - 길이: 30초/50초/70초 선택 가능
+
+## 4. 배경음악
+  [https://labs.google/fx/ko/tools/music-fx-dj](https://labs.google/fx/ko/tools/music-fx-dj)
+
+| **구성 요소** | **설명** | **프롬프트 키워드 예시** |
+| --- | --- | --- |
+| **장르 (Genre)** | 음악의 전체적인 스타일과 문법을 결정 | Lo-fi, Jazz, Synthwave, Cinematic, EDM, Classical |
+| **분위기 (Mood)** | 곡이 전달하는 감정이나 심리적 상태 | Calm, Energetic, Dark, Melancholic, Uplifting, Dreamy |
+| **악기 (Instrument)** | 곡을 주도하거나 포함될 특정 악기 | Grand Piano, Electric Guitar, Ambient Pad, Violin, Synth |
+| **템포 (Tempo)** | 곡의 속도와 리듬의 빠르기 | Fast-paced, Slow, 120 BPM, Upbeat, Groovy |
+| **용도 (Context)** | 음악이 사용될 구체적인 상황 | Study music, Workout, Gaming background, Meditation |
+| **음향 특성 (Texture)** | 소리의 질감이나 공간감, 음질 상태 | Reverb, Vintage, Lo-fi, High-fidelity, 8-bit, Acoustic |
+
+
+```javascript
+Cymbal-heavy fast with hard-hitting kick drum and crashes, powerful snare, boom-clap beat, no melody
+```
+
+
+![](/images/notion/12_광고영상만들기/02.png)
+
+  [https://labs.google/fx/tools/music-fx-dj/[id]](https://labs.google/fx/tools/music-fx-dj/%5Bid%5D)
+
+## 5. 생성 결과물 수집
+
+
+## 6. 영상편집
+
+<Notice type="info">
+💡 분석한 스토리보드의 대사와 액션을 참고하여 제작한다.
+</Notice>
+
+  1. LUT
+    1. [https://freshluts.com/](https://freshluts.com/)
+    1. [https://www.freepresets.com/](https://www.freepresets.com/)
+  
+  [프리미어프로 효과정리](https://www.notion.so/2de725808c2680139844d3bf3385f6ca) 
+
+### 5-1#1
+    1. 적당한 LUT파일을 설치후 Adjestment Layer에 적용
+    1. 주인공의 피부색을 예쁘게 보정
+
+![](/images/notion/12_광고영상만들기/03.png)
+
+    1. 컬러매트로 위아래 가리기
+    1. 110%줌
+    
+
+### 5-2#2
+    1. “당근” 사운드 편집
+
+![](/images/notion/12_광고영상만들기/04.png)
+
+
+### 5-3#3
+    1. 애프터이펙트로 애니메이션 제작
+
+![](/images/notion/12_광고영상만들기/05.png)
+
+    1. 
+
+![](/images/notion/12_광고영상만들기/06.png)
+
+
+### 5-4#4
+    슬라이드 되는 볶은당근 애펙으로 만들기
+    1. 애펙의 마스크 추가후 트래킹한다.
+    1. 마스크를 2개 씌워야 한다.
+    
+
+---
+
+
+<Video width="100%" src="/images/notion/12_광고영상만들기/07.mp4" />
+
+
+  
+
+## 7. 기획서/보고서 정리
+  [영상콘텐츠 기획서 작성하기](https://www.notion.so/22e725808c268027ab6dcba0192b0399) 
+
+  
+
+---
+
+

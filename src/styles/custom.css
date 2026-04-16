@@ -1,0 +1,27 @@
+/* 커스텀 CSS */
+
+.dark h2 {
+  color: var(--color-gray-200);
+}
+.dark p {
+  color: var(--color-gray-400);
+}
+
+blockquote {
+  padding: 20px;
+}
+h6 {
+  margin-bottom: -0.5em;
+  font-weight: 600;
+}
+
+.expressive-code .ec-line .gutter{
+  padding-left:0.5rem;
+}
+.expressive-code{
+  margin-bottom: 2rem;
+}
+
+.accordion-active .accordion-content {
+    max-height: min-content;
+}

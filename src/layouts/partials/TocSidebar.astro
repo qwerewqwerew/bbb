@@ -1,0 +1,78 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 4);
+---
+
+{tocHeadings.length > 0 && (
+  <aside class="hidden lg:block lg:col-3">
+    <div class="sticky top-24">
+      <nav class="toc-sidebar">
+        <h5 class="toc-title">목차</h5>
+        <ul class="toc-list">
+          {tocHeadings.map((h) => (
+            <li class={`toc-item${h.depth === 3 ? " toc-item-sub" : h.depth === 4 ? " toc-item-sub2" : ""}`}>
+              <a href={`#${h.slug}`} data-slug={h.slug} class="toc-link">
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </aside>
+)}
+
+<script>
+  function initToc() {
+    const tocLinks = document.querySelectorAll<HTMLAnchorElement>(".toc-link");
+    if (tocLinks.length === 0) return;
+
+    const headingElements: HTMLElement[] = [];
+    tocLinks.forEach((link) => {
+      const slug = link.dataset.slug;
+      if (slug) {
+        const el = document.getElementById(slug);
+        if (el) headingElements.push(el);
+      }
+    });
+
+    if (headingElements.length === 0) return;
+
+    const setActive = (slug: string) => {
+      tocLinks.forEach((link) => {
+        if (link.dataset.slug === slug) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: "0px 0px -70% 0px", threshold: 0 }
+    );
+
+    headingElements.forEach((el) => observer.observe(el));
+  }
+
+  initToc();
+  document.addEventListener("astro:after-swap", initToc);
+</script>

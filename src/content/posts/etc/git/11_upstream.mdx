@@ -1,0 +1,40 @@
+---
+title: "11_upstream"
+draft: false
+tags:
+  - upstream
+  - fork
+---
+
+
+#### upstream이란? 다른 개발자가 생성한 원격 저장소와 내 저장소를 동기화
+
+
+
+#### 로컬 저장소에 upstream 원격 저장소를 추가
+
+```text
+git remote add upstream [원격 저장소 URL]
+```
+
+
+####  upstream 원격 저장소의 변경사항을 로컬 저장소로 가져오기
+
+```text
+git fetch upstream
+```
+
+
+#### 가져온 upstream 변경사항을 로컬 브랜치에 병합
+
+```text
+git merge upstream/[브랜치 이름]
+```
+
+
+#### upstream 원격 저장소 설정 제거
+
+```text
+git remote remove upstream
+```
+

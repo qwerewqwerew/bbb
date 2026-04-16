@@ -1,0 +1,22 @@
+---
+title: "05_errno--13"
+description: "이슈 트래킹"
+draft: false
+---
+
+npm 업데이트 시도 중 아래의 오류 발생
+
+![](/images/notion/05_errno--13/01.png)
+
+관리자 권한으로 명령어를 실행해야 함
+아래의 명령어를 복사하여 실행하거나
+`sudo npm install -g npm`
+NPM 디렉터리의 권한을 수정하면 된다.
+
+```javascript
+**sudo chown -R $(whoami) $(npm config get prefix)/{lib/node_modules,bin,share}
+**
+```
+
+
+

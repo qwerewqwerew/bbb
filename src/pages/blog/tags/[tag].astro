@@ -1,0 +1,44 @@
+---
+import BlogCard from "@/components/BlogCard.astro";
+import Base from "@/layouts/Base.astro";
+import { getSinglePage } from "@/lib/contentParser.astro";
+import { getTaxonomy } from "@/lib/taxonomyParser.astro";
+import { slugify, humanize } from "@/lib/utils/textConverter";
+import PageHeader from "@/partials/PageHeader.astro";
+
+const BLOG_FOLDER = "blog";
+
+export async function getStaticPaths() {
+  const BLOG_FOLDER = "blog";
+  const tags = await getTaxonomy(BLOG_FOLDER, "tags");
+  return tags.map((tag: string) => ({
+    params: { tag },
+  }));
+}
+
+const { tag } = Astro.params;
+const posts = await getSinglePage(BLOG_FOLDER);
+const filteredPosts = posts.filter((post: any) =>
+  post.data.tags?.map((t: string) => slugify(t)).includes(tag)
+);
+---
+
+<Base title={`Tag: ${humanize(tag!)}`}>
+  <PageHeader title={`Tag: ${humanize(tag!)}`} />
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        {
+          filteredPosts.map((post: any) => (
+            <div class="mb-14 md:col-6 lg:col-4">
+              <BlogCard data={post} />
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-8 text-center">
+        <a class="btn btn-outline-primary" href="/blog">← 블로그로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,52 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getCollection } from "astro:content";
+import PageHeader from "@/partials/PageHeader.astro";
+
+// 모든 포스트에서 카테고리 추출
+const posts = await getCollection("posts");
+const categories = new Map<string, number>();
+
+posts.forEach((post) => {
+  const slugParts = post.id.split("/");
+  const category = slugParts[0] || "uncategorized";
+  categories.set(category, (categories.get(category) || 0) + 1);
+});
+
+const title = "Posts";
+const description = "모든 기술 문서와 튜토리얼";
+---
+
+<Base title={title} meta_title={title} description={description}>
+  <PageHeader title={title} />
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-10">
+          <div class="content">
+            <p class="mb-8">
+              여러 기술 분야의 문서와 튜토리얼을 제공합니다. 카테고리를 선택하여 관련된 콘텐츠를 살펴보세요.
+            </p>
+
+            {categories.size > 0 ? (
+              <ul class="space-y-3">
+                {Array.from(categories.entries()).map(([category, count]) => (
+                  <li>
+                    <a
+                      href={`/posts/${category}`}
+                      class="inline-block py-2 px-4 rounded hover:bg-light dark:hover:bg-darkmode-light transition capitalize text-text-dark dark:text-darkmode-text-dark hover:text-primary dark:hover:text-darkmode-primary"
+                    >
+                      {category} <span class="text-text-light dark:text-darkmode-text-light">({count})</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="text-text-light dark:text-darkmode-text-light">콘텐츠가 없습니다.</p>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

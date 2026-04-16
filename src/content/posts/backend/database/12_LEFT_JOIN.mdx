@@ -1,0 +1,255 @@
+---
+title: "12_SQL LEFT JOIN 실습"
+tags:
+  - Database
+  - SQL
+---
+
+## 1. 인트로
+
+INNER JOIN이 "두 테이블 모두에 일치하는 데이터"만 가져온다면,
+LEFT JOIN(레프트 조인)은 **왼쪽 테이블의 모든 데이터**를 가져온다.
+오른쪽 테이블에 일치하는 값이 없으면 NULL(널)로 채운다.
+"주문하지 않은 회원도 포함하여 전체 회원 목록을 보여줘"와 같은 상황에서 필수이다.
+
+---
+
+## 2. 실습 DB 준비
+
+```python
+import sqlite3
+import pandas as pd
+
+conn = sqlite3.connect("cafe.db")
+cur  = conn.cursor()
+
+# 메뉴 테이블
+cur.execute("""
+    CREATE TABLE IF NOT EXISTS menus (
+        id    INTEGER PRIMARY KEY AUTOINCREMENT,
+        name  TEXT    NOT NULL,
+        price INTEGER NOT NULL,
+        category TEXT
+    )
+""")
+
+# 주문 테이블
+cur.execute("""
+    CREATE TABLE IF NOT EXISTS orders (
+        id       INTEGER PRIMARY KEY AUTOINCREMENT,
+        menu_id  INTEGER,
+        qty      INTEGER DEFAULT 1,
+        order_dt TEXT DEFAULT (date('now')),
+        FOREIGN KEY (menu_id) REFERENCES menus(id)
+    )
+""")
+
+conn.commit()
+
+# 메뉴 데이터
+menus_data = [
+    ("아메리카노",   3500, "커피"),
+    ("카페라떼",     4000, "커피"),
+    ("바닐라라떼",   4500, "커피"),
+    ("녹차라떼",     4500, "논커피"),
+    ("딸기스무디",   5000, "논커피"),
+    ("크루아상",     3500, "베이커리"),
+    ("치즈케이크",   5500, "베이커리"),
+    ("아이스티",     3000, "논커피"),   # 주문이 없는 메뉴
+]
+cur.executemany("INSERT INTO menus (name,price,category) VALUES (?,?,?)", menus_data)
+
+# 주문 데이터 (아이스티는 주문 없음)
+orders_data = [
+    (1, 2), (1, 1), (2, 1), (3, 1),
+    (1, 3), (4, 1), (5, 2), (2, 1),
+    (6, 1), (7, 1), (1, 2),
+]
+cur.executemany("INSERT INTO orders (menu_id, qty) VALUES (?,?)", orders_data)
+
+conn.commit()
+print("카페 DB 준비 완료")
+```
+
+---
+
+## 3. LEFT JOIN(레프트 조인) 실습
+
+### 3.1. INNER JOIN vs LEFT JOIN 비교
+
+```python
+# INNER JOIN: 주문된 메뉴만 조회
+df_inner = pd.read_sql("""
+    SELECT m.name AS 메뉴, COUNT(o.id) AS 주문횟수
+    FROM orders AS o
+    INNER JOIN menus AS m ON o.menu_id = m.id
+    GROUP BY m.id, m.name
+""", conn)
+print("=== INNER JOIN 결과 (주문된 메뉴만) ===")
+print(df_inner)
+```
+
+```python
+# LEFT JOIN: 주문 없는 메뉴도 포함
+df_left = pd.read_sql("""
+    SELECT m.name AS 메뉴, COUNT(o.id) AS 주문횟수
+    FROM menus AS m
+    LEFT JOIN orders AS o ON m.id = o.menu_id
+    GROUP BY m.id, m.name
+    ORDER BY 주문횟수 DESC
+""", conn)
+print("=== LEFT JOIN 결과 (전체 메뉴 포함) ===")
+print(df_left)
+```
+
+**코드 설명**:
+- INNER JOIN 결과: 아이스티는 주문이 없으므로 결과에 포함되지 않는다.
+- LEFT JOIN 결과: `FROM menus` — menus가 왼쪽 테이블이므로 모든 메뉴가 포함된다.
+- 아이스티는 orders에 매칭되는 행이 없어 주문횟수가 0으로 표시된다.
+
+### 3.2. 주문 없는 메뉴 찾기
+
+```python
+# 한 번도 주문되지 않은 메뉴 조회
+df = pd.read_sql("""
+    SELECT m.name AS 메뉴, m.category AS 카테고리
+    FROM menus AS m
+    LEFT JOIN orders AS o ON m.id = o.menu_id
+    WHERE o.id IS NULL
+""", conn)
+print("=== 주문 없는 메뉴 ===")
+print(df)
+```
+
+**코드 설명**:
+- 5행: `LEFT JOIN`으로 연결 후, 오른쪽 테이블(orders)의 id가 NULL인 행은 주문이 없는 메뉴이다.
+- 6행: `WHERE o.id IS NULL` — 일치하는 주문이 없는 행만 필터링한다.
+- 이 패턴은 "어떤 데이터가 다른 테이블에 없는지"를 찾을 때 사용된다.
+
+---
+
+## 4. SELF JOIN(셀프 조인) 실습
+
+SELF JOIN은 같은 테이블을 자기 자신과 JOIN하는 방식이다.
+계층 구조(상사-부하, 카테고리-서브카테고리 등)를 표현할 때 사용한다.
+
+### 4.1. 직원-관리자 관계 예시
+
+```python
+cur.execute("""
+    CREATE TABLE IF NOT EXISTS employees (
+        id         INTEGER PRIMARY KEY AUTOINCREMENT,
+        name       TEXT    NOT NULL,
+        position   TEXT,
+        manager_id INTEGER
+    )
+""")
+
+emp_data = [
+    ("박대표",  "대표이사", None),
+    ("김팀장",  "팀장",    1),
+    ("이팀장",  "팀장",    1),
+    ("최직원",  "사원",    2),
+    ("강직원",  "사원",    2),
+    ("정직원",  "사원",    3),
+]
+cur.executemany("INSERT INTO employees (name,position,manager_id) VALUES (?,?,?)", emp_data)
+conn.commit()
+```
+
+**코드 설명**:
+- 6행: `manager_id` — 자신의 상사(관리자)의 id를 저장한다.
+- 11행: `None` — 대표이사는 상사가 없으므로 NULL이다.
+
+### 4.2. SELF JOIN으로 상사 이름 조회
+
+```python
+df = pd.read_sql("""
+    SELECT e.name  AS 직원,
+           e.position AS 직급,
+           m.name  AS 상사
+    FROM employees AS e
+    LEFT JOIN employees AS m ON e.manager_id = m.id
+""", conn)
+print("=== 직원-상사 관계 ===")
+print(df)
+```
+
+**코드 설명**:
+- 5~6행: 같은 employees 테이블을 `e`(직원)와 `m`(관리자)이라는 두 별칭으로 사용한다.
+- `e.manager_id = m.id` — 직원의 manager_id가 관리자의 id와 같은 행을 연결한다.
+- `LEFT JOIN` 사용: 대표이사는 상사가 없어도(NULL) 결과에 포함시킨다.
+
+---
+
+## 5. LEFT JOIN 심화 실습
+
+```python
+# 카테고리별 메뉴 수 & 총 주문횟수
+df = pd.read_sql("""
+    SELECT m.category          AS 카테고리,
+           COUNT(DISTINCT m.id) AS 메뉴수,
+           COUNT(o.id)          AS 총주문수
+    FROM menus AS m
+    LEFT JOIN orders AS o ON m.id = o.menu_id
+    GROUP BY m.category
+    ORDER BY 총주문수 DESC
+""", conn)
+print("=== 카테고리별 통계 ===")
+print(df)
+```
+
+**코드 설명**:
+- 4행: `COUNT(DISTINCT m.id)` — 중복 없이 메뉴 수를 센다.
+- 5행: `COUNT(o.id)` — 주문 횟수를 센다. NULL인 경우(주문 없는 메뉴)는 세지 않는다.
+
+---
+
+## 6. 활용 Plus — 리액트 연동 관점
+
+리액트 카페 앱의 "메뉴별 판매 현황" 페이지에서 파이썬 API는 LEFT JOIN을 사용한다.
+
+```python
+def get_sales():
+    df = pd.read_sql("""
+        SELECT m.name     AS name,
+               m.category AS category,
+               m.price    AS price,
+               COALESCE(SUM(o.qty), 0) AS total_sold
+        FROM menus AS m
+        LEFT JOIN orders AS o ON m.id = o.menu_id
+        GROUP BY m.id
+        ORDER BY total_sold DESC
+    """, conn)
+    return df.to_dict("records")
+
+print(get_sales())
+```
+
+**코드 설명**:
+- 7행: `COALESCE(SUM(o.qty), 0)` — SUM 결과가 NULL(주문 없음)이면 0으로 대체한다.
+- `COALESCE(코얼레스)` — NULL 대신 지정한 기본값을 반환하는 함수이다.
+
+---
+
+## 7. 문제풀기
+
+<Accordion client:load title="Q1. INNER JOIN과 LEFT JOIN의 차이점은?">
+INNER JOIN: 두 테이블 모두에서 조건이 일치하는 행만 반환한다.
+LEFT JOIN: 왼쪽 테이블의 모든 행을 반환하고, 오른쪽 테이블에 일치하는 값이 없으면 NULL로 채운다.
+</Accordion>
+
+<Accordion client:load title="Q2. LEFT JOIN 후 WHERE o.id IS NULL 패턴은 무엇을 찾는가?">
+오른쪽 테이블에 일치하는 데이터가 없는 왼쪽 테이블의 행을 찾는다.
+즉, "아직 주문되지 않은 메뉴", "활동이 없는 회원" 같은 경우를 찾을 때 사용한다.
+</Accordion>
+
+<Accordion client:load title="Q3. SELF JOIN을 사용하는 대표적인 상황은?">
+같은 테이블 안에서 계층 관계를 표현할 때 사용한다.
+예: 직원-상사 관계, 카테고리-서브카테고리, 친구-친구 관계 등
+</Accordion>
+
+<Accordion client:load title="Q4. COALESCE(코얼레스) 함수의 역할은?">
+NULL 값을 지정한 기본값으로 대체한다.
+COALESCE(SUM(qty), 0)은 SUM 결과가 NULL이면 0을 반환한다.
+</Accordion>

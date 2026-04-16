@@ -1,0 +1,230 @@
+---
+import Base from "@/layouts/Base.astro";
+import { getCollection, render } from "astro:content";
+import PageHeader from "@/partials/PageHeader.astro";
+import TocSidebar from "@/partials/TocSidebar.astro";
+import Accordion from "@/shortcodes/Accordion.tsx";
+import BackToTop from "@/helpers/BackToTop.tsx";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("posts");
+  const paths: any[] = [];
+  const prefixMap = new Map<string, any[]>();
+
+  posts
+    .filter((post) => !post.data.draft)
+    .filter((post) => {
+      const filename = post.id.split("/").pop() || "";
+      return !filename.startsWith("-") && !filename.startsWith("_");
+    })
+    .forEach((post) => {
+      // 개별 포스트 페이지
+      paths.push({
+        params: { slug: post.id },
+        props: { post, isIndex: false },
+      });
+
+      // 모든 상위 prefix 수집 (인덱스 페이지용)
+      const slugParts = post.id.split("/");
+      for (let i = 1; i < slugParts.length; i++) {
+        const prefix = slugParts.slice(0, i).join("/");
+        if (!prefixMap.has(prefix)) {
+          prefixMap.set(prefix, []);
+        }
+        prefixMap.get(prefix)!.push(post);
+      }
+    });
+
+  // 각 prefix에 대해 인덱스 페이지 생성
+  prefixMap.forEach((prefixPosts, prefix) => {
+    const prefixDepth = prefix.split("/").length;
+    paths.push({
+      params: { slug: prefix },
+      props: {
+        category: prefix,
+        posts: prefixPosts,
+        isIndex: true,
+        prefixDepth,
+      },
+    });
+  });
+
+  return paths;
+}
+
+interface Props {
+  post?: any;
+  category?: string;
+  posts?: any[];
+  isIndex?: boolean;
+  prefixDepth?: number;
+}
+
+const { post, category, posts, isIndex, prefixDepth = 1 } = Astro.props;
+
+let title = "";
+let meta_title = "";
+let description = "";
+let image = "";
+let sortedPosts: any[] = [];
+let groupList: Array<[string, any[]]> = [];
+let hasSub = false;
+let groupDisplayData: Array<{
+  group: string;
+  hasSubGroups: boolean;
+  subDirs: string[];
+  posts: any[];
+}> = [];
+
+// 포스트 렌더링 (null 초기화 없이 직접 await)
+const rendered = (!isIndex && post) ? await render(post) : null;
+const headings = rendered?.headings ?? [];
+
+if (isIndex) {
+  const prefixParts = (category || "").split("/");
+  const displayName = prefixParts[prefixParts.length - 1];
+  title = displayName.toUpperCase();
+  meta_title = category || "";
+  description = `${displayName} 콘텐츠`;
+
+  sortedPosts = (posts || []).slice().sort((a, b) =>
+    (a.id || "").localeCompare(b.id || "")
+  );
+
+  if (sortedPosts.length > 0) {
+    const groups = new Map<string, any[]>();
+    sortedPosts.forEach((item) => {
+      const parts = (item.id || "").split("/");
+      const hasSubdir = parts.length > prefixDepth + 1;
+      const group = hasSubdir ? parts[prefixDepth] : "";
+      if (group) hasSub = true;
+      const key = group || "기타";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key)?.push(item);
+    });
+
+    groups.forEach((items) => {
+      items.sort((a, b) => (a.id || "").localeCompare(b.id || ""));
+    });
+
+    groupList = Array.from(groups.entries()).sort((a, b) =>
+      a[0].localeCompare(b[0])
+    );
+
+    groupDisplayData = groupList.map(([group, items]) => {
+      const subDirsSet = new Set<string>();
+      const directPosts: any[] = [];
+      items.forEach((item) => {
+        const parts = (item.id || "").split("/");
+        if (parts.length > prefixDepth + 2) {
+          subDirsSet.add(parts[prefixDepth + 1]);
+        } else {
+          directPosts.push(item);
+        }
+      });
+      const subDirs = Array.from(subDirsSet).sort();
+      return { group, hasSubGroups: subDirs.length > 0, subDirs, posts: directPosts };
+    });
+  }
+} else if (post) {
+  title = post.data.title;
+  meta_title = post.data.meta_title || post.data.title;
+  description = post.data.description || "";
+  image = post.data.image || "";
+} else {
+  return Astro.redirect("/404");
+}
+---
+
+{
+  isIndex ? (
+    <Base title={title} meta_title={meta_title} description={description}>
+      <PageHeader title={title} />
+      <section class="section-sm">
+        <div class="container">
+          <div class="row justify-center">
+            <div class="lg:col-10">
+              <div class="content">
+                {sortedPosts.length > 0 ? (
+                  <div>
+                    {hasSub ? (
+                      <div class="space-y-4">
+                        {groupDisplayData.map(({ group, hasSubGroups, subDirs, posts: directPosts }) => (
+                          <Accordion client:only="react" title={group.toUpperCase()}>
+                            <div>
+                              {hasSubGroups ? (
+                                subDirs.map((subDir) => (
+                                  <div class="mb-2 pb-2 border-b border-border dark:border-darkmode-border">
+                                    <a
+                                      href={`/posts/${category}/${group}/${subDir}`}
+                                      class="text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary underline hover:no-underline"
+                                    >
+                                      {subDir.toUpperCase()}
+                                    </a>
+                                  </div>
+                                ))
+                              ) : (
+                                directPosts.map((item) => (
+                                  <div class="mb-2 pb-2 border-b border-border dark:border-darkmode-border">
+                                    <a
+                                      href={`/posts/${item.id}`}
+                                      class="text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary underline hover:no-underline"
+                                    >
+                                      {item.data.title}
+                                    </a>
+                                  </div>
+                                ))
+                              )}
+                            </div>
+                          </Accordion>
+                        ))}
+                      </div>
+                    ) : (
+                      <div>
+                        {sortedPosts.map((item) => (
+                          <div class="mb-2 pb-2 border-b border-border dark:border-darkmode-border">
+                            <a
+                              href={`/posts/${item.id}`}
+                              class="text-text-dark hover:text-primary dark:text-darkmode-text-dark dark:hover:text-darkmode-primary underline hover:no-underline"
+                            >
+                              {item.data.title}
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <p>콘텐츠가 없습니다.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <BackToTop client:load />
+    </Base>
+  ) : rendered ? (
+    <Base
+      title={title}
+      meta_title={meta_title}
+      description={description}
+      image={image}
+    >
+      <PageHeader title={title} />
+      <section class="section-sm">
+        <div class="container">
+          <div class="row justify-center">
+            <div class="lg:col-8">
+              <div class="content">
+                <rendered.Content />
+              </div>
+            </div>
+            <TocSidebar headings={headings} />
+          </div>
+        </div>
+      </section>
+      <BackToTop client:load />
+    </Base>
+  ) : null
+}

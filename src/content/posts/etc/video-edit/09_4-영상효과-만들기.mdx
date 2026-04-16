@@ -1,0 +1,296 @@
+---
+title: "09_4-영상효과-만들기"
+draft: false
+---
+
+
+
+
+## ⬇️소스1-타임랩스
+
+
+
+
+## ⬇️소스2-이펙트
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/01.mp4" />
+
+
+## ⬇️소스3-트랜지션
+
+
+## 1. 매트
+
+### 1.1.알파매트
+    **투명한 부분을 기준으로 숨김**
+
+#### 1.1.1. Sequence1
+      1. 새 프로젝트 생성→ 05/Lens.mp4, Reading.mp4 임포트 후 시퀀스 생성
+      1. 타임라인의 트랙에 영상을 추가후 텍스트 추가
+
+![](/images/notion/09_4-영상효과-만들기/02.png)
+
+      1. 매트가 될 소스는 상위 트랙에 있어야 한다.
+      1. 매트를 사용할 소스를 선택하고 Effect > TrackMatteKey
+
+![](/images/notion/09_4-영상효과-만들기/03.png)
+
+      1. Effect Controls > TrackMatteKey 의 설정값 변경
+
+![](/images/notion/09_4-영상효과-만들기/04.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/05.mp4" />
+
+
+#### 1.1.2. Sequence2
+      1. 새 시퀀스 생성
+      1. ColorMatte 생성후 V1에 추가
+      1. 원도형 추가 후 크기가 바뀌도록 키프레임을 생성
+        1. [0.0] scale:0 → [3.0] scale:1000
+
+![](/images/notion/09_4-영상효과-만들기/06.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/07.mp4" />
+
+      1. 컬러매트 트랙을 선택하고 Effect> TrackMatte 적용
+
+![](/images/notion/09_4-영상효과-만들기/08.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/09.mp4" />
+
+      1. 
+
+#### 1.1.3. Sequence3
+      1. 새 시퀀스 생성
+      1. 시퀀스 1과 2를 트랙에 추가
+
+![](/images/notion/09_4-영상효과-만들기/10.png)
+
+      1. 시퀀스1에 트랙매트 추가 후 속성변경
+
+![](/images/notion/09_4-영상효과-만들기/11.png)
+
+      1. 
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/12.mp4" />
+
+
+### 1.2.루마매트
+    **밝기(흑백 정보)를 기준으로 숨김**
+
+#### 1.2.1. 소스다운로드
+
+      
+    
+
+#### 1.2.2. 잉크번짐효과
+      1. 시퀀스 생성 
+      1. 제공된 소스파일의 잉크/2.mp4 임포트
+      1. Lens.mp4와 2.mp4 를 타임라인 트랙에 추가
+      1. 2.mp4 크기 조정
+
+![](/images/notion/09_4-영상효과-만들기/13.png)
+
+      1. Lens.mp4의 트랙을 선택후 루마매트 설정
+
+![](/images/notion/09_4-영상효과-만들기/14.png)
+
+      1. 
+
+![](/images/notion/09_4-영상효과-만들기/15.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/16.mp4" />
+
+
+## 2. 비디오이펙트
+
+### 2.1. 종류
+
+![](/images/notion/09_4-영상효과-만들기/17.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/18.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/19.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/20.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/21.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/22.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/23.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/24.png)
+
+
+### 2.2.  Black&White
+    1. 새로운 프로젝트를 만들고 05 폴더의 Venice - mp4 파일을 불러오고 시퀀스로 생성
+    1. Shift + 7
+      1. `Black &`
+
+![](/images/notion/09_4-영상효과-만들기/25.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/26.mp4" />
+
+    1. 
+
+### 2.3. Brightness & Contrast
+    영상의명암을좀더섬세하게보정
+    1. 05/Forward.mp4 임포트 하고 시퀀스로 생성
+    1. Shift + 7
+      1. **`Brightness`**
+
+![](/images/notion/09_4-영상효과-만들기/27.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/28.mp4" />
+
+
+### 2.4. Color Balance (HLS) 
+    영상의색조, 채도, 밝기를조절
+    1. 05/Movement.mp4→ 시퀀스로 생성
+    1. shift+7→`Balance`(HLS)
+
+![](/images/notion/09_4-영상효과-만들기/29.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/30.mp4" />
+
+
+## 3. Lumetri Color
+  전문가처럼 색보정을할수 있도록 도와주는 기능
+
+### 3.1. Basic Correction
+
+![](/images/notion/09_4-영상효과-만들기/31.png)
+
+    1. 05/selectcolor.mp4→시퀀스생성
+    1. Basic Correction 의 옵션을 조절해본다
+
+### 3.2. Creative 항목으로 빛바랜필름 효과 적용하기
+    1. 소스파일/Amusement park.mp4→시퀀스생성
+
+![](/images/notion/09_4-영상효과-만들기/32.png)
+
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/33.mp4" />
+
+    
+    1. 이번에는 두번째 루메트리컬러를 추가하고 Curves의 설정을 조정해보자
+
+![](/images/notion/09_4-영상효과-만들기/34.png)
+
+      1. 특정 색상을 선택하여 다양한 속성값을 편집할수 있다
+
+![](/images/notion/09_4-영상효과-만들기/35.png)
+
+    
+
+### 3.3. RGB Curve
+    1. 특정 색상 채널을 선택하여 밝기를 조절할수 있다
+
+![](/images/notion/09_4-영상효과-만들기/36.png)
+
+      1. 조정레이어를 사용하여 효과를 분리할수 있다.
+        Hue Saturation Curves 를 선택하고 스포이드로 노란색을 클릭후 커브를 아래로 조정하여 채도를 낮춘다
+
+![](/images/notion/09_4-영상효과-만들기/37.png)
+
+      1. Hue vs Hue
+
+![](/images/notion/09_4-영상효과-만들기/38.png)
+
+      1. Hue vs Luma
+
+![](/images/notion/09_4-영상효과-만들기/39.png)
+
+      1. 
+
+![](/images/notion/09_4-영상효과-만들기/40.png)
+
+      
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/41.mp4" />
+
+
+### 3.4. Color Wheels & Match
+    1. blue.mp4 임포트 → 시퀀스 생성 → 크롭
+
+![](/images/notion/09_4-영상효과-만들기/42.png)
+
+    1. 
+
+![](/images/notion/09_4-영상효과-만들기/43.png)
+
+    1. 
+
+![](/images/notion/09_4-영상효과-만들기/44.png)
+
+    
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/45.mp4" />
+
+
+### 3.5. HSL 색보정으로 얼굴 피부 톤 보정
+
+![](/images/notion/09_4-영상효과-만들기/46.png)
+
+    1. girl.mp4→ 시퀀스 생성
+    1. 스포이드로 피부의 중간색상 클릭
+
+![](/images/notion/09_4-영상효과-만들기/47.png)
+
+    1. 스포이드로 필요없는 부분을 제거한다
+
+![](/images/notion/09_4-영상효과-만들기/48.png)
+
+    1. 
+
+![](/images/notion/09_4-영상효과-만들기/49.png)
+
+    1. 
+
+<Video width="100%" src="/images/notion/09_4-영상효과-만들기/50.mp4" />
+
+
+### 3.6. 비네트
+
+![](/images/notion/09_4-영상효과-만들기/51.png)
+
+    1. Czechia.mp4 (체코.mp4)
+
+![](/images/notion/09_4-영상효과-만들기/52.png)
+
+
+
+## 4. Sound
+  
+• 리믹스 기능을 사용하면, 선택한 음악 트랙의 길이를 자동으로 늘리거나 줄일 수 있습니다. 프리미어 프로는 음악의 비트와 리듬을 분석하여 자연스럽게 연결합니다.
+  1. 보케.prproj/day&night.wav 파일 임포트
+  1. 마우스오른쪽버튼을 클릭-[Remix] - [Enable Remⅸ ]
+  1. 
+
+![](/images/notion/09_4-영상효과-만들기/53.png)
+
+  1. 영상길이에 맞게 자동리믹스
+
+![](/images/notion/09_4-영상효과-만들기/54.png)
+
+
+![](/images/notion/09_4-영상효과-만들기/55.png)
+
+  [https://studio.youtube.com/channel/UCMb94yucTNsjIJqD8C8lO2Q/music](https://studio.youtube.com/channel/UCMb94yucTNsjIJqD8C8lO2Q/music)
+

@@ -1,0 +1,94 @@
+---
+title: "14_깃허브-저장소-관리"
+draft: false
+---
+
+
+<Link href="https://www.youtube.com/watch?v=tDTx7obGFMk">https://www.youtube.com/watch?v=tDTx7obGFMk</Link>
+
+
+
+## 5. 원격저장소 관리
+
+### 5-1. 리포지토리 생성
+1. 리포지토리 생성 : 리포지토리 란 깃허브의 프로젝트 저장 폴더를 의미한다
+
+![](/images/notion/14_깃허브-저장소-관리/01.png)
+
+
+![](/images/notion/14_깃허브-저장소-관리/02.png)
+
+1. 깃허브 리포지토리 의 명령어 복사
+`git remote add origin 깃허브 레파지토리 주소`
+
+
+![](/images/notion/14_깃허브-저장소-관리/03.png)
+
+
+![](/images/notion/14_깃허브-저장소-관리/04.png)
+
+
+---
+
+
+### 5-2 로컬과 원격을 연결하기
+1. 로컬에서 작업한 깃코드를 원격으로 업로드 하려면 변경완료,저장,업로드 의 과정을 거친다
+1. [깃으로 버전관리중인 로컬 프로젝트로 이동](/bca4f99a67a640eabb182247494c8915)
+1. 원격저장소의 정보등록
+1. 깃허브 리포지토리 의 명령어 복사
+표시된 세줄 모두 복사하여 붙여 넣는다
+
+![](/images/notion/14_깃허브-저장소-관리/05.png)
+
+
+![Paste](/images/notion/14_깃허브-저장소-관리/06.png)
+
+1. 최초 사용시 본인인증 창이 뜬다 인증시 적용된다
+
+---
+
+
+## 6. 깃 에러
+
+### 6-1. fatal: detected dubious ownership in repository at ~~
+
+![](/images/notion/14_깃허브-저장소-관리/07.png)
+
+외장 저장 장치에서 리포지토리 생성시 권한문제로 생기는 메시지
+
+![](/images/notion/14_깃허브-저장소-관리/08.png)
+
+1. 함께 확인되는 아랫줄의 메시지를 복사해서 붙여넣으면 해결된다
+
+![제대로 처리되면 아무 응답이 없다](/images/notion/14_깃허브-저장소-관리/09.png)
+
+1. 이전 실패한 명령을 재실행하면 성공한다
+
+---
+
+
+### 7-1. 프로젝트를 깃허브에 올리기
+1. vscode에서 프로젝트 폴더를 최상위로 연다
+1.  vscode 터미널 실행 `ctrl+j` 
+1. 아래의 명령어를 차례로 실행한다.
+
+```bash
+git init
+git add .
+git commit -m "최초커밋"
+```
+
+1. 깃허브로 이동하여 프로젝트 폴더명과 같은 이름의 리포지토리를 만든다.
+1. vscode 로 이동하여 터미널창에 아래의 명령어를 차례로 입력한다.
+
+```bash
+  git branch -M main
+  git remote add origin 깃리포지토리주소
+  git push origin main
+```
+
+
+### 7-2. 하다 망하면
+
+![](/images/notion/14_깃허브-저장소-관리/10.png)
+

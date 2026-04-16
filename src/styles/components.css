@@ -1,0 +1,244 @@
+/* section style */
+.section {
+  @apply py-24 xl:py-28;
+}
+
+.section-sm {
+  @apply py-16 xl:py-20;
+}
+
+/* container */
+.container {
+  @apply mx-auto xl:!max-w-[1320px] px-4;
+}
+
+/* social icons */
+.social-icons {
+  @apply space-x-4;
+}
+
+.social-icons-item {
+  @apply inline-block;
+}
+
+.social-icons-link {
+  @apply flex h-9 w-9 items-center justify-center rounded-sm bg-primary text-center leading-9 text-white dark:bg-darkmode-primary dark:text-text-dark select-none;
+}
+
+.social-icons-icon {
+  @apply h-5 w-5;
+}
+
+/* notice */
+.notice {
+  @apply mb-6 rounded-lg border px-8 py-6;
+}
+
+.notice-head {
+  @apply flex items-center;
+}
+
+.notice-head-icon {
+  @apply mr-3;
+}
+
+.notice-head-text {
+  @apply font-secondary text-xl font-semibold text-text-dark dark:text-darkmode-text-light;
+}
+
+.notice-body {
+  @apply mt-3;
+}
+
+.notice-body-text {
+  @apply my-0;
+}
+
+.notice.note {
+  @apply text-[#1B83E2] bg-[#1B83E2]/5 dark:bg-[#1B83E2]/10;
+  @apply border-current;
+}
+
+.notice.tip {
+  @apply text-[#40D294] bg-[#40D294]/5 dark:bg-[#40D294]/10;
+  @apply border-current;
+}
+
+.notice.info {
+  @apply text-[#E3A72C] bg-[#E3A72C]/5 dark:bg-[#E3A72C]/10;
+  @apply border-current;
+}
+
+.notice.warning {
+  @apply text-[#DB2C23] bg-[#DB2C23]/5 dark:bg-[#DB2C23]/10;
+  @apply border-current;
+}
+
+.notice.none {
+  @apply text-text-dark dark:text-darkmode-text-light;
+  @apply border-gray-300 bg-gray-50 dark:border-gray-600 dark:bg-gray-800;
+}
+
+/* tab */
+.tab {
+  @apply overflow-hidden rounded-lg border border-border dark:border-darkmode-border;
+}
+
+.tab-nav {
+  @apply flex border-b border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light !m-0 !list-none;
+}
+
+.tab-nav-item {
+  @apply cursor-pointer border-b-[3px] border-border py-2 text-lg text-text-dark opacity-80 dark:border-darkmode-border !my-0 !px-8 select-none;
+}
+
+.tab-nav-item-active {
+  @apply border-b-[3px] border-dark opacity-100 dark:border-darkmode-primary;
+}
+
+.tab-content {
+  @apply px-5;
+}
+
+.tab-content-panel {
+  @apply p-8;
+}
+
+.tab-content-panel-text {
+  @apply mb-0;
+}
+
+.tab-content-panel-active {
+  @apply block;
+}
+
+/* accordion */
+.accordion {
+  @apply mb-6 overflow-hidden rounded-lg border border-border bg-light dark:border-darkmode-border dark:bg-darkmode-light;
+}
+
+.accordion-header {
+  @apply flex w-full cursor-pointer items-center justify-between px-8 py-4 text-lg text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-light select-none;
+}
+
+.accordion-icon {
+  @apply h-[.8em] w-[.8em] rotate-[-90deg] transition-transform duration-200;
+}
+
+.accordion-content {
+  @apply max-h-0 overflow-hidden px-8 py-0;
+}
+
+.accordion-content div a {
+  display: block;
+}
+
+.accordion-active .accordion-icon {
+  @apply rotate-0;
+}
+
+.accordion-active .accordion-content {
+  @apply max-h-screen;
+}
+
+.accordion-active .accordion-content div:nth-child(1) {
+  @apply py-4;
+}
+
+/* modal */
+.modal {
+  @apply fixed inset-0 z-40 hidden h-full w-full overflow-auto;
+}
+
+.modal-overlay {
+  @apply fixed inset-0 z-40 hidden h-full w-full bg-black/40;
+}
+
+.modal-content {
+  @apply relative top-1/2 z-50 mx-auto max-w-[90%] -translate-y-1/2 rounded-lg bg-body p-8 dark:bg-darkmode-body;
+}
+
+.modal-close {
+  @apply absolute right-3 top-3 h-8 w-8 rounded-full bg-light text-center leading-8 text-text-dark dark:bg-darkmode-light dark:text-darkmode-text-dark select-none;
+}
+
+/* toc sidebar */
+.toc-sidebar {
+  @apply rounded-lg border border-border bg-light p-4 dark:border-darkmode-border dark:bg-darkmode-light;
+}
+
+.toc-title {
+  @apply mb-3 text-sm font-semibold text-text-dark dark:text-darkmode-text-dark;
+}
+
+.toc-list {
+  @apply m-0 list-none space-y-1 p-0;
+}
+
+.toc-item {
+  @apply m-0 p-0;
+}
+
+.toc-item-sub {
+  @apply pl-3;
+}
+
+.toc-item-sub2 {
+  @apply pl-6;
+}
+
+.toc-link {
+  @apply block rounded px-2 py-1 text-sm text-text no-underline transition-colors hover:text-primary dark:text-darkmode-text dark:hover:text-darkmode-primary;
+}
+
+.toc-link.active {
+  @apply bg-primary/10 text-primary dark:text-darkmode-primary;
+}
+
+/* content style */
+.content {
+  @apply prose max-w-none;
+  @apply prose-headings:mb-[.3em] prose-headings:mt-[.6em];
+  @apply prose-h1:text-h1-sm prose-h1:font-light prose-h1:text-text-light dark:prose-h1:text-darkmode-text-light md:prose-h1:text-h1;
+  @apply prose-h2:text-h2-sm prose-h2:font-normal prose-h2:text-text-light dark:prose-h2:text-darkmode-text-light md:prose-h2:text-h2;
+  @apply prose-h3:text-h3-sm prose-h3:font-medium prose-h3:text-text dark:prose-h3:text-darkmode-text md:prose-h3:text-h3;
+  @apply prose-h4:font-semibold prose-h4:text-text dark:prose-h4:text-darkmode-text;
+  @apply prose-h5:font-bold prose-h5:text-text-dark dark:prose-h5:text-darkmode-text-dark;
+  @apply prose-h6:font-extrabold prose-h6:text-text-dark dark:prose-h6:text-darkmode-text-dark;
+  @apply prose-code:rounded prose-code:bg-light prose-code:px-1.5 prose-code:py-0.5 prose-code:text-sm prose-code:font-normal prose-code:text-primary prose-code:before:content-none prose-code:after:content-none dark:prose-code:bg-darkmode-light dark:prose-code:text-darkmode-primary;
+  @apply [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_pre_code]:text-inherit;
+  @apply prose-p:text-base prose-p:text-text dark:prose-p:text-darkmode-text;
+  @apply prose-a:text-text prose-a:[&.btn]:no-underline  dark:prose-a:text-darkmode-text;
+  @apply prose-img:max-w-[300px] prose-img:rounded prose-img:cursor-zoom-in;
+  @apply prose-strong:text-text-dark dark:prose-strong:text-darkmode-text;
+  @apply prose-hr:border-border dark:prose-hr:border-darkmode-border;
+  @apply prose-pre:rounded-lg prose-pre:bg-light dark:prose-pre:bg-darkmode-light;
+  @apply prose-li:text-text dark:prose-li:text-darkmode-text;
+  @apply prose-blockquote:rounded-lg prose-blockquote:border prose-blockquote:border-l-[10px] prose-blockquote:border-primary prose-blockquote:bg-light prose-blockquote:px-8 prose-blockquote:py-10 prose-blockquote:font-secondary prose-blockquote:not-italic prose-blockquote:text-text-dark dark:prose-blockquote:border-darkmode-primary dark:prose-blockquote:bg-darkmode-light dark:prose-blockquote:text-darkmode-text-light prose-blockquote:[&>p]:before:content-none prose-blockquote:[&>p]:after:content-none;
+  @apply prose-table:relative prose-table:overflow-hidden prose-table:rounded-lg prose-table:before:absolute prose-table:before:left-0 prose-table:before:top-0 prose-table:before:h-full prose-table:before:w-full prose-table:before:rounded-[inherit] prose-table:before:border prose-table:before:border-border prose-table:before:content-[""] dark:prose-table:before:border-darkmode-border;
+  @apply prose-thead:border-border prose-thead:bg-light dark:prose-thead:border-darkmode-border dark:prose-thead:bg-darkmode-light;
+  @apply prose-th:relative prose-th:z-10 prose-th:px-4 prose-th:py-[18px] prose-th:text-text-dark dark:prose-th:text-darkmode-text;
+  @apply prose-tr:border-border dark:prose-tr:border-darkmode-border;
+  @apply prose-td:relative prose-td:z-10 prose-td:px-3 prose-td:py-[18px] dark:prose-td:text-darkmode-text;
+}
+
+
+.content > :where(h1, h2, h3, h4, h5, h6) {
+  @apply mb-[0.5em] mt-[1.5em];
+}
+
+.content > h1:first-child {
+  @apply pb-[0.3em] mb-[1em] border-b border-border dark:border-darkmode-border;
+}
+
+/* prose 스타일이 .btn 요소를 덮어쓰지 않도록 */
+.content a.btn {
+  text-decoration: none;
+}
+.content a.btn-primary {
+  @apply text-white dark:text-text-dark;
+}
+.content a.btn-outline-primary {
+  @apply text-text-dark dark:text-white;
+}
+

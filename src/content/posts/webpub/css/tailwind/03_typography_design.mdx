@@ -1,0 +1,475 @@
+---
+title: "03_ 타이포그래피와 디자인"
+description: "Tailwind CSS v4의 타이포그래피, 색상, 간격 커스터마이징"
+tags:
+  - 테일윈드
+  - tailwind
+---
+
+# 3장: 타이포그래피와 디자인
+
+## 3-1. 타이포그래피 기초
+
+### 폰트 패밀리
+
+Tailwind는 세 가지 기본 폰트 스택을 제공한다.
+
+```html
+
+<p class="font-sans">Tailwind CSS로 만든 텍스트</p>
+
+
+<p class="font-serif">전통적인 세리프 폰트</p>
+
+
+<code class="font-mono">const x = 10;</code>
+```
+
+### 글꼴 크기
+
+| 클래스 | 크기 | 용도 예시 |
+|--------|------|----------|
+| `text-xs` | 0.75rem (12px) | 캡션, 태그 |
+| `text-sm` | 0.875rem (14px) | 보조 텍스트 |
+| `text-base` | 1rem (16px) | 본문 (기본) |
+| `text-lg` | 1.125rem (18px) | 강조 본문 |
+| `text-xl` | 1.25rem (20px) | 소제목 |
+| `text-2xl` | 1.5rem (24px) | 섹션 제목 |
+| `text-3xl` | 1.875rem (30px) | 페이지 제목 |
+| `text-4xl` | 2.25rem (36px) | 히어로 제목 |
+| `text-5xl` ~ `text-9xl` | 3rem ~ 8rem | 대형 디스플레이 |
+
+```html
+<h1 class="text-4xl font-bold">페이지 제목</h1>
+<h2 class="text-2xl font-semibold">섹션 제목</h2>
+<p class="text-base text-gray-700">본문 텍스트</p>
+<span class="text-sm text-gray-500">보조 설명</span>
+```
+
+### 글꼴 두께 (font-weight)
+
+| 클래스 | CSS 값 | 시각적 느낌 |
+|--------|--------|-----------|
+| `font-thin` | 100 | 매우 얇음 |
+| `font-extralight` | 200 | |
+| `font-light` | 300 | 가벼움 |
+| `font-normal` | 400 | 기본 |
+| `font-medium` | 500 | 약간 굵음 |
+| `font-semibold` | 600 | 강조 |
+| `font-bold` | 700 | 굵음 |
+| `font-extrabold` | 800 | 매우 굵음 |
+| `font-black` | 900 | 최대 굵음 |
+
+```html
+<p class="font-light">가벼운 텍스트</p>
+<p class="font-normal">보통 텍스트</p>
+<p class="font-bold">굵은 텍스트</p>
+```
+
+### 줄 높이 (line-height)
+
+```html
+
+<p class="leading-tight">줄 간격 좁음 (1.25)</p>
+<p class="leading-normal">기본 줄 간격 (1.5)</p>
+<p class="leading-relaxed">여유 있는 줄 간격 (1.625)</p>
+<p class="leading-loose">넓은 줄 간격 (2)</p>
+
+
+<p class="leading-[1.8]">커스텀 줄 간격</p>
+```
+
+### 글자 간격 (letter-spacing)
+
+```html
+<h1 class="tracking-tighter">더 좁게</h1>
+<h1 class="tracking-tight">좁게</h1>
+<p class="tracking-normal">기본</p>
+<p class="tracking-wide">넓게</p>
+<p class="tracking-wider">더 넓게</p>
+<p class="tracking-widest">가장 넓게 (버튼 라벨 등에 활용)</p>
+```
+
+### 텍스트 장식
+
+```html
+<a class="underline">밑줄</a>
+<span class="overline">윗줄</span>
+<s class="line-through">취소선</s>
+<span class="no-underline">장식 없음</span>
+
+
+<a class="underline decoration-blue-500 decoration-2 decoration-wavy">
+  물결 밑줄
+</a>
+```
+
+### 텍스트 변환
+
+```html
+<p class="uppercase">모두 대문자</p>
+<p class="lowercase">모두 소문자</p>
+<p class="capitalize">각 단어 첫 글자 대문자</p>
+<p class="normal-case">변환 없음</p>
+```
+
+### 텍스트 정렬·오버플로우
+
+```html
+
+<p class="truncate max-w-xs">
+  아주 긴 텍스트가 컨테이너를 넘어가면 ...으로 처리
+</p>
+
+
+<p class="line-clamp-3">
+  3줄을 초과하면 잘린다. 이 텍스트는 매우 길어서
+  여러 줄에 걸쳐 표시되고, 3줄이 넘는 부분은
+  말줄임표로 처리된다.
+</p>
+
+
+<p class="break-words">LongWordWithoutSpacesWillBreakHere</p>
+<p class="break-all">모든 문자에서 줄바꿈 허용</p>
+```
+
+---
+
+## 3-2. 텍스트 색상
+
+### 기본 색상 사용
+
+패턴: `text-{색상}-{명도}`  (명도: 50 ~ 950)
+
+```html
+<p class="text-slate-900">매우 어두운 슬레이트</p>
+<p class="text-gray-700">일반 본문 색상</p>
+<p class="text-blue-600">파란색 강조</p>
+<p class="text-red-500">에러·경고</p>
+<p class="text-green-600">성공</p>
+<p class="text-white">흰색 (어두운 배경용)</p>
+```
+
+### v4 불투명도 — 슬래시 문법
+
+> **v3 → v4 변경사항** — `text-opacity-75` 방식이 제거됐다. 슬래시(`/`) 문법을 사용한다.
+
+```html
+
+
+
+
+<p class="text-blue-600/75">75% 불투명도 파란색</p>
+<p class="text-gray-900/50">50% 불투명도</p>
+<p class="text-red-500/30">30% 불투명도</p>
+```
+
+### 그라데이션 텍스트
+
+```html
+<h1 class="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent font-bold text-4xl">
+  그라데이션 제목
+</h1>
+
+
+<span class="bg-gradient-to-r from-blue-500 via-green-400 to-yellow-400 bg-clip-text text-transparent font-extrabold">
+  무지개 텍스트
+</span>
+```
+
+---
+
+## 3-3. 배경색과 배경 이미지
+
+### 배경색
+
+패턴: `bg-{색상}-{명도}`
+
+```html
+<div class="bg-white">흰 배경</div>
+<div class="bg-gray-50">연한 회색 배경</div>
+<div class="bg-blue-600 text-white">파란 배경</div>
+<div class="bg-gradient-to-br from-indigo-500 to-purple-600">그라데이션 배경</div>
+```
+
+### v4 불투명도 — 슬래시 문법
+
+```html
+
+<div class="bg-black/50">반투명 검정 오버레이</div>
+<div class="bg-blue-500/20">연한 파란 배경</div>
+
+
+<div class="fixed inset-0 bg-black/60 flex items-center justify-center">
+  <div class="bg-white rounded-2xl p-8 shadow-2xl">모달 내용</div>
+</div>
+```
+
+### 배경 이미지 제어
+
+```html
+
+<div class="bg-cover bg-center h-64" style="background-image: url('...')">
+  cover: 컨테이너를 꽉 채움
+</div>
+
+<div class="bg-contain bg-no-repeat bg-center h-64" style="background-image: url('...')">
+  contain: 이미지 전체 보임
+</div>
+```
+
+---
+
+## 3-4. 테두리 (Border)
+
+### 테두리 너비·색상·스타일·반지름
+
+```html
+
+<div class="border border-gray-200">기본 1px 테두리</div>
+<div class="border-2 border-blue-500">2px 파란 테두리</div>
+<div class="border-4 border-dashed border-red-400">4px 점선 빨간 테두리</div>
+
+
+<div class="border-b border-gray-200">하단 테두리만</div>
+<div class="border-t-2 border-l-2 border-blue-300">상단+좌측</div>
+
+
+<div class="rounded-sm">약간 둥근 모서리</div>
+<div class="rounded">기본 둥근 모서리 (0.25rem)</div>
+<div class="rounded-lg">큰 둥근 모서리</div>
+<div class="rounded-xl">더 큰 둥근 모서리</div>
+<div class="rounded-2xl">매우 큰 둥근 모서리 (카드)</div>
+<div class="rounded-full">원형 (버튼·아바타)</div>
+```
+
+### 아웃라인 링 (focus 표시)
+
+```html
+
+<button class="focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2
+               px-4 py-2 bg-blue-600 text-white rounded-lg">
+  포커스 링 버튼
+</button>
+```
+
+---
+
+## 3-5. 그림자 (Shadow) 와 효과
+
+### 박스 그림자
+
+```html
+<div class="shadow-sm">작은 그림자</div>
+<div class="shadow">기본 그림자</div>
+<div class="shadow-md">중간 그림자</div>
+<div class="shadow-lg">큰 그림자 (카드 hover)</div>
+<div class="shadow-xl">매우 큰 그림자 (모달)</div>
+<div class="shadow-2xl">최대 그림자</div>
+<div class="shadow-inner">안쪽 그림자 (입력창)</div>
+<div class="shadow-none">그림자 제거</div>
+```
+
+### v4 inset shadow (신규)
+
+```html
+
+<input class="inset-shadow-sm border rounded px-3 py-2" />
+<div class="inset-shadow-md bg-gray-50 p-4 rounded-xl">
+  깊이감 있는 내부 영역
+</div>
+```
+
+### 불투명도
+
+```html
+<div class="opacity-100">완전 불투명</div>
+<div class="opacity-75">75%</div>
+<div class="opacity-50">반투명</div>
+<div class="opacity-0">투명 (숨김과 다름: 공간 유지)</div>
+```
+
+### 전환 (Transition) 과 애니메이션
+
+```html
+
+<button class="bg-blue-500 hover:bg-blue-700 text-white
+               transition-colors duration-200 ease-in-out
+               px-4 py-2 rounded-lg">
+  색상 전환
+</button>
+
+
+<div class="scale-100 hover:scale-105 transition-transform duration-300
+            bg-white shadow-md rounded-xl p-4 cursor-pointer">
+  hover 시 확대
+</div>
+
+
+<div class="opacity-80 hover:opacity-100 shadow hover:shadow-xl
+            transition-all duration-300 rounded-xl p-6 bg-white">
+  전체 전환
+</div>
+
+
+<div class="animate-spin size-8 border-4 border-blue-500 border-t-transparent rounded-full"></div>
+<div class="animate-pulse bg-gray-200 rounded h-4 w-full"></div>
+<div class="animate-bounce">⬇️</div>
+<div class="animate-ping absolute inline-flex size-3 bg-green-400 rounded-full opacity-75"></div>
+```
+
+---
+
+## 3-6. 사용자 정의 글꼴 통합
+
+### Google Fonts 연동
+
+```html
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+```
+
+```css
+/* src/index.css */
+@import "tailwindcss";
+
+@theme {
+  --font-korean: "Noto Sans KR", sans-serif;
+  --font-display: "Playfair Display", serif;
+  --font-code: "JetBrains Mono", monospace;
+}
+```
+
+```html
+
+<body class="font-korean">
+  <h1 class="font-display text-4xl">디스플레이 폰트</h1>
+  <code class="font-code text-sm">코드 폰트</code>
+</body>
+```
+
+---
+
+## 3-7. 디자인 토큰 — v4 방식
+
+v3에서 `tailwind.config.js`의 `theme.extend`에 작성하던 것을 v4에서는 CSS의 `@theme`에 작성한다.
+
+```css
+/* src/index.css */
+@import "tailwindcss";
+
+@theme {
+  /* 브랜드 색상 */
+  --color-brand-50:  #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-900: #1e3a8a;
+
+  --color-accent-400: #fb923c;
+  --color-accent-500: #f97316;
+
+  /* 글꼴 */
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+
+  /* 커스텀 간격 */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+
+  /* 커스텀 반지름 */
+  --radius-card: 1.25rem;
+
+  /* 커스텀 그림자 */
+  --shadow-card: 0 4px 24px -2px rgb(0 0 0 / 0.12);
+}
+```
+
+```html
+
+<div class="bg-brand-500 text-white p-18 rounded-card shadow-card">
+  브랜드 카드
+</div>
+
+<button class="bg-accent-500 hover:bg-accent-400 text-white px-6 py-3 rounded-full
+               transition-colors duration-200">
+  액센트 버튼
+</button>
+```
+
+> **핵심 차이**: v4의 `@theme`은 CSS 변수(`--color-brand-500`)를 생성하고, Tailwind는 이 변수들을 자동으로 유틸리티 클래스(`bg-brand-500`, `text-brand-500` 등)로 노출한다.
+
+---
+
+## 3-8. 색상 스킴과 커스텀 색상 팔레트
+
+```css
+@import "tailwindcss";
+
+@theme {
+  /* Tailwind 기본 색상 덮어쓰기 */
+  --color-primary-50:  #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+  --color-primary-950: #052e16;
+}
+```
+
+```html
+
+<button class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg">
+  주요 버튼
+</button>
+<span class="text-primary-600 font-medium">성공 메시지</span>
+<div class="bg-primary-50 border border-primary-200 p-4 rounded-lg">
+  성공 알림 박스
+</div>
+```
+
+---
+
+## 3-9. 다크 모드 (Dark Mode)
+
+v4에서는 기본적으로 `media` 전략(시스템 설정 자동 감지)을 사용한다.
+`class` 전략이 필요하면 CSS에서 명시한다.
+
+```css
+/* src/index.css — class 전략 사용 시 */
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+```
+
+```html
+
+<div class="bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+  <h1 class="text-2xl font-bold">제목</h1>
+  <p class="text-gray-600 dark:text-gray-400">설명 텍스트</p>
+  <button class="bg-blue-600 dark:bg-blue-500 hover:bg-blue-700 dark:hover:bg-blue-400
+                 text-white px-4 py-2 rounded-lg transition-colors">
+    버튼
+  </button>
+</div>
+```
+
+```js
+// 다크 모드 토글 (class 전략)
+document.documentElement.classList.toggle('dark')
+```
+
+---
+
+> **핵심 정리**
+> - 폰트: `font-sans/serif/mono`, `text-{size}`, `font-{weight}`, `leading-*`, `tracking-*`
+> - 색상: `text-{color}-{shade}`, 불투명도는 `text-blue-500/75` (v4 슬래시 문법)
+> - 배경: `bg-{color}-{shade}`, 불투명도는 `bg-black/50`
+> - 테두리: `border-{width}`, `border-{color}`, `rounded-{size}`
+> - 그림자: `shadow-{size}`, v4 신규 `inset-shadow-*`
+> - 커스터마이징: `tailwind.config.js` 없이 CSS `@theme`으로 토큰 정의
+> - 다크 모드: `dark:` 접두사, v4에서 `@variant dark`로 전략 변경

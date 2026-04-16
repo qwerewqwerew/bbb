@@ -1,0 +1,70 @@
+{
+  "footer": [],
+  "main": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "AI",
+      "url": "/posts/ai"
+    },
+    {
+      "name": "WebPub",
+      "url": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "HTML",
+          "url": "/posts/webpub/html"
+        },
+        {
+          "name": "CSS",
+          "url": "/posts/webpub/css"
+        },
+        {
+          "name": "UI",
+          "url": "/posts/webpub/ui"
+        }
+      ]
+    },
+    {
+      "name": "JavaScript",
+      "url": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "JavaScript",
+          "url": "/posts/js"
+        },
+        {
+          "name": "React",
+          "url": "/posts/js/react"
+        }
+      ]
+    },
+    {
+      "name": "Backend",
+      "url": "",
+      "hasChildren": true,
+      "children": [
+        {
+          "name": "Python",
+          "url": "/posts/backend/python"
+        },
+        {
+          "name": "DB",
+          "url": "/posts/backend/database"
+        }
+      ]
+    },
+    {
+      "name": "Design",
+      "url": "/posts/design"
+    },
+    {
+      "name": "ETC",
+      "url": "/posts/etc"
+    }
+  ]
+}

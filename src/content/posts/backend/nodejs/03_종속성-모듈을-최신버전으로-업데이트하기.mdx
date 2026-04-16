@@ -1,0 +1,33 @@
+---
+title: "03_종속성-모듈을-최신버전으로-업데이트하기"
+draft: false
+---
+
+
+## 모듈 일괄 업데이트시 
+
+### **npm-check-updates 패키지를 활용한 방법**
+1. 
+
+```text
+npm install -g npm-check-updates
+```
+
+1. 
+
+```javascript
+ncu -u
+npm install
+```
+
+
+## 모듈 개별 업데이트시
+
+```javascript
+// npm 모듈 버전 확인
+npm show [모듈명] version
+// npm 모듈 개별 업데이트
+npm update [모듈명]
+```
+
+

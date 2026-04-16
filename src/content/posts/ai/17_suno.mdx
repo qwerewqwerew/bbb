@@ -1,0 +1,237 @@
+---
+title: "17_suno"
+description: "음악"
+draft: false
+tags:
+  - 생성형
+  - 플랫폼
+---
+
+
+
+## 요금제
+  
+
+| 플랜 유형 | 크레딧 제공 방식 | 사용 권한 | 리셋 주기 |
+| --- | --- | --- | --- |
+| **Basic (무료)** | 50 크레딧/일 | 비상업적 사용 | 매일 리셋 |
+| **Pro (유료)** | 2,500 크레딧/월 | 상업적 사용 가능 | 매달 리셋 |
+| **Premier (유료)** | 10,000 크레딧/월 | 상업적 사용 가능 | 매달 리셋 |
+| **초과 시** | 50 크레딧/일 (리셋 시작) | 상업적 사용 계속 가능 | 다음 날부터 일일 리셋 |
+
+  - **곡 1개 생성 = 5 크레딧 소모**
+    (기본값, 보컬/반주 포함 완성된 곡)
+  - 한 번 `Create(크리에이트)` 버튼을 누르면 **2곡 버전**이 자동 생성되므로 → **10 크레딧 소모**
+
+## 사용법
+  곡 제작하기
+  1. create 클릭
+
+![](/images/notion/09_suno/01.png)
+
+  1. Instrumental 체크시 - 가사없는 연주곡
+  1. 커스텀 - 사용자 정의 작곡
+  1. 오디오 - 녹음한 허밍을 업로드
+  1. 프롬프트 예시
+
+```javascript
+70~80s Japanese Citypop style, Funky & Jazzy mood song
+```
+
+
+---
+
+
+## 가사넣기
+  Style: K-pop Citypop, Funky, Jazzy, Groovy
+  Lyrics: 
+
+```html
+
+빛을 향해 달려가
+우리의 내일은 더 밝아
+손을 잡고 노래해
+함께라면 두렵지 않아
+
+빛을 향해 달려가
+우리의 내일은 더 밝아
+웃음으로 가득해
+새로운 꿈 펼쳐가
+
+```
+
+
+---
+
+
+## 저장&공유
+  MP3저장가능
+  Suno 음악을 YouTube(유튜브), Instagram(인스타그램)에 업로드 가능
+
+---
+
+  
+
+## AI 가사 작성 실습 
+
+###  곡의 기본 구조
+- **Verse(버스)**: 이야기를 전개하는 부분 (가사의 내용 전달)
+- **Pre-Chorus(프리코러스)**: 후렴으로 넘어가기 전 분위기를 고조시키는 부분
+- **Chorus(코러스 / 후렴)**: 노래의 핵심, 가장 기억에 남는 부분 (반복됨)
+- **Bridge(브릿지)**: 곡의 흐름을 잠시 바꾸어 새로운 느낌을 주는 부분
+- **Outro(아웃트로)**: 마무리, 곡의 끝맺음
+
+---
+
+- Suno에 입력할 때는 **[Verse], [Pre-Chorus], [Chorus], [Bridge], [Outro]**처럼 대괄호로 구조를 명확히 구분해야 함.
+- **실습 도구**: DeepSeek
+- **예시 프롬프트**
+
+```text
+K-pop 스타일 노래 가사를 작성해줘.
+주제: 여름이 지나고 시원한 바람 속에서 느껴지는 그대.
+[Verse], [Pre-Chorus], [Chorus], [Bridge], [Outro] ,[Male Rap]형식으로 구분해줘.
+```
+
+
+![](/images/notion/09_suno/02.png)
+
+- 결과를 확인후 어색한 부분은 수정/보완
+- 특정 작가 스타일로 재작성 요청
+
+    - 예: 한강(작가) 스타일 → 은유적이고 시적인 가사
+    - 예: 박완서(작가) 스타일 → 서정적인 가사
+
+<Accordion client:load title="완성본">
+
+
+```javascript
+[Intro]
+가을은
+문턱에도
+못 미처
+한 줄기
+바람이 되어
+스쳐
+가네
+
+[Verse 1]
+여름의
+뜨거운
+발자국은
+이미
+흩어져
+가는구나
+
+마치
+너의
+뜨거웠던
+말들처럼
+사라지고
+없네
+
+[Pre-Chorus]
+그렇게
+너는
+떠났지만
+
+[Chorus]
+(English Rap Hook - Melodic)
+Yeah, you're like the autumn breeze, a whisper in the cold,
+A story that's been told, but never really old.
+I feel you in the air, I hear you in the sound,
+Of every leaf falling down to the ground.
+Even though you're gone, you're still around,
+In this quiet town, where my heart is found.
+(Oh, oh, oh...)
+
+[Verse 2]
+시린
+바람
+결에
+네
+영상이
+스치면
+
+가슴이
+먼저
+네 이름을
+부르네
+
+[Bridge]
+너란
+계절은
+짧았지만
+
+[Chorus]
+(English Rap Hook - Melodic)
+Yeah, you're like the autumn breeze, a whisper in the cold,
+A story that's been told, but never really old.
+I feel you in the air, I hear you in the sound,
+Of every leaf falling down to the ground.
+Even though you're gone, you're still around,
+In this quiet town, where my heart is found.
+(Oh, oh, oh...)
+
+[Outro] 
+가을은
+와도
+너는
+오지
+않지만
+
+바람
+스치는
+소리에
+네
+숨소리
+들리네
+
+나는
+비로소
+알았네
+
+스쳐
+가는
+사랑도
+영원히
+남는
+것을
+
+```
+
+
+</Accordion>
+
+    
+
+### Suno 적용하기
+
+![](/images/notion/09_suno/03.png)
+
+
+| 카테고리 | 대표 태그 | 설명 |
+| --- | --- | --- |
+| **팝 & 대중음악** | `pop`, `k-pop`, `j-pop`, `city pop` | 대중적인 멜로디, 보컬 중심 |
+| **록 & 메탈** | `rock`, `punk`, `alternative rock`, `metal` | 밴드 사운드, 기타/드럼 강조 |
+| **일렉트로닉** | `electronic`, `house`, `techno`, `trance`, `synthwave` | 신스 기반, 클럽/댄스 음악 |
+| **힙합 & 랩** | `hip hop`, `rap`, `trap`, `boom bap` | 비트와 랩 중심 |
+| **R&B & 소울** | `r&b`, `soul`, `funk`, `neo-soul` | 리듬감 있고 부드러운 보컬 |
+| **재즈 & 블루스** | `jazz`, `blues`, `swing`, `bossa nova` | 즉흥 연주, 감성적인 분위기 |
+| **레게 & 월드뮤직** | `reggae`, `latin`, `afrobeat`, `salsa` | 특정 문화권의 전통 리듬 반영 |
+| **클래식 & 합창** | `classical`, `symphony`, `choir`, `gregorian chant` | 오케스트라/합창 기반 |
+| **발라드 & 어쿠스틱** | `ballad`, `acoustic`, `folk`, `singer-songwriter` | 서정적이고 담백한 표현 |
+| **영화 & 게임 음악** | `cinematic`, `epic`, `orchestral`, `soundtrack` | 영화 BGM 같은 장엄한 사운드 |
+| **기타 감정/분위기** | `desamor`(실연/이별), `happy`, `sad`, `dark`, `romantic` | 감정적인 분위기 태그 가능 |
+
+- 프롬프트 예시
+
+```javascript
+Style: k-pop, melodic rap, r&b, ballad
+Description: Autumn-inspired ballad with melodic rap. Emotional, soft, acoustic mood.
+```
+
+
+
+
+
